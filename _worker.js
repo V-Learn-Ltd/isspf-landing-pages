@@ -811,6 +811,7 @@ async function handleCreateCheckoutSession(request, env) {
   form.append('billing_address_collection', 'required');
   form.append('allow_promotion_codes', 'false');
   form.append('metadata[course_id]', courseId);
+  if (course.statement_descriptor) form.append('metadata[Statement Descriptor]', course.statement_descriptor);
   form.append('metadata[bump]', bump ? '1' : '0');
   form.append('metadata[coupon]', appliedCoupon || '');
   form.append('metadata[currency]', currency);
@@ -941,6 +942,7 @@ async function handleCreatePaymentIntent(request, env) {
 
   // Metadata — read by the webhook to enrol the buyer in WLM
   form.append('metadata[course_id]', courseId);
+  if (course.statement_descriptor) form.append('metadata[Statement Descriptor]', course.statement_descriptor);
   form.append('metadata[bump]', bump ? '1' : '0');
   form.append('metadata[coupon]', appliedCoupon || '');
   form.append('metadata[currency]', currency);
@@ -1057,8 +1059,12 @@ async function handlePaypalCreateOrder(request, env) {
   }
 
   // Build line items
+  // sku = product code. PayPal's reporting API returns it as item_code, which is
+  // how the sales ledger names the product and spots an ad sale (the SMM suffix).
+  // soft_descriptor below only reaches the buyer's bank statement, not reporting.
   const items = [{
     name: course.name,
+    sku: course.statement_descriptor,
     quantity: '1',
     unit_amount: { currency_code: currency.toUpperCase(), value: paypalAmount(unitAmount, currency) },
     category: 'DIGITAL_GOODS'
@@ -1069,6 +1075,7 @@ async function handlePaypalCreateOrder(request, env) {
     bumpAmount = course.workbook.prices[currency];
     items.push({
       name: course.workbook.name,
+      sku: course.workbook.statement_descriptor,
       quantity: '1',
       unit_amount: { currency_code: currency.toUpperCase(), value: paypalAmount(bumpAmount, currency) },
       category: 'PHYSICAL_GOODS'
