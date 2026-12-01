@@ -63,6 +63,15 @@
     // Public/plain-text vars below. Edit the values, push, Cloudflare picks them up.
     "STRIPE_PUBLISHABLE_KEY": "pk_live_iui4EATbJ7sfpGAbxPmnrYmb00DovbHcrT",
 
+    // ── LMS ENROLMENT (added 2026-12-01) ─────────────────────────────
+    // Since the ISSPF cutover the WordPress / WishList Member API below is GONE
+    // (www.isspf.com/wlmapi 404s), so paid buyers are enrolled on the LMS instead.
+    // Required SECRET (Cloudflare dashboard → Variables and Secrets → Encrypt):
+    //   LMS_SALE_KEY — the same value as VL_EXTERNAL_SALE_KEY on the ISSPF LMS
+    //                  (Railway, vlearn-platform-isspf → web)
+    "LMS_SALE_URL": "https://learn.isspf.com/api/external-sale/",
+
+    // RETIRED 2026-12-01: WishList Member is no longer called. Kept for reference.
     // WishlistMember REST API base URL. Standard format is /wlmapi/v1.0.
     // Verify with: curl -H "WLM3-API-KEY: <key>" "<this_url>/users?email=contact@isspf.com"
     "WLM_API_BASE_URL": "https://www.isspf.com/wlmapi/v1.0",

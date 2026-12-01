@@ -4,6 +4,15 @@
 >
 > **What this replaces:** The broken WordPress payment plugin on isspf.com. Cloudflare worker now handles payments → calls WishlistMember REST API to enrol buyer → WLM hands off to LearnDash as before.
 
+> **1 Dec 2026: enrolment moved to the LMS.** After the ISSPF cutover the WordPress /
+> WishList Member API (`www.isspf.com/wlmapi`) and the post-payment registration pages
+> (`learn.isspf.com/smm/buy-gk-*-smm/...`) no longer exist, so buyers paid and were not
+> registered. The worker now calls the LMS (`LMS_SALE_URL`, secret `LMS_SALE_KEY` =
+> the LMS's `VL_EXTERNAL_SALE_KEY`); the LMS creates the learner, enrols them, emails a
+> set-password link, and emails the team about any printed workbook (with PayPal's
+> delivery address when there is one). Buyers finish on `/smm/thank-you/`. The WLM
+> sections below are kept for history only.
+
 ---
 
 ## File map
