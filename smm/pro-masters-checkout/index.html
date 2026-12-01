@@ -541,7 +541,9 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
   };
 
   // POST-PAYMENT REDIRECT — WordPress registration page that completes WLM/LearnDash signup
-  const POST_PAYMENT_URL = 'https://learn.isspf.com/smm/buy-gk-senior-smm/83wjg2gjsxd8e/';
+  // The old WordPress registration page went with the ISSPF cutover; the LMS
+  // now enrols the buyer server-side and emails them, so finish on our thank-you page.
+  const POST_PAYMENT_URL = '/smm/thank-you/';
 
   let activeCcy = DEFAULT_CCY;
   let activePricing = PRICING[DEFAULT_CCY];

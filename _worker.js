@@ -797,8 +797,8 @@ async function handleCreateCheckoutSession(request, env) {
   if (!stripeSecret) return jsonResponse({ ok: false, error: 'stripe-not-configured' }, 500);
 
   const origin = new URL(request.url).origin;
-  // After payment, send buyer to WP registration page that completes WLM/LearnDash signup
-  const successUrl = postPaymentUrl(courseId);
+  // After payment: our thank-you page (the LMS enrols the buyer from the webhook)
+  const successUrl = `${origin}/smm/thank-you/?session_id={CHECKOUT_SESSION_ID}`;
   const cancelUrl = `${origin}/smm/${courseIdToSlug(courseId)}/`;
 
   // Build Stripe Checkout Session via API
@@ -869,18 +869,6 @@ function courseIdToSlug(courseId) {
   return map[courseId] || 'pro-youth-checkout';
 }
 
-/**
- * Post-payment redirect URL for a course — the unguessable WP/WLM registration
- * page that completes signup and grants LearnDash access. These URLs are
- * security-by-obscurity tokens that work for any post-payment buyer.
- */
-function postPaymentUrl(courseId) {
-  const map = {
-    'pro-youth-gk':         'https://learn.isspf.com/smm/buy-gk-youth-smm/84qhnqg19r8pps3/',
-    'senior-pro-masters-gk':'https://learn.isspf.com/smm/buy-gk-senior-smm/83wjg2gjsxd8e/'
-  };
-  return map[courseId] || map['pro-youth-gk'];
-}
 
 
 // ─────────────────────────────────────────────────────────────
@@ -1109,7 +1097,7 @@ async function handlePaypalCreateOrder(request, env) {
           brand_name: 'ISSPF',
           shipping_preference: bump ? 'GET_FROM_FILE' : 'NO_SHIPPING',
           user_action: 'PAY_NOW',
-          return_url: postPaymentUrl(courseId),
+          return_url: 'https://go.isspf.com/smm/thank-you/',
           cancel_url: 'https://go.isspf.com/smm/' + courseIdToSlug(courseId) + '/'
         }
       }
@@ -1176,19 +1164,34 @@ async function handlePaypalCaptureOrder(request, env) {
     const lastName = data.payer?.name?.surname || '';
     const name = [firstName, lastName].filter(Boolean).join(' ').trim();
 
-    // Enrol in WishlistMember (same path as the Stripe webhook)
+    // Enrol on the ISSPF LMS (same path as the Stripe webhook)
+    const captured = unit?.payments?.captures || [];
+    const paidMinor = captured.reduce((sum, c) => sum + Math.round(parseFloat(c?.amount?.value || '0') * 100), 0)
+      || Math.round(parseFloat(unit?.amount?.value || '0') * 100);
     const enrolResp = await processEnrolment(env, {
       reference_id: orderId,
       course_id: courseId,
       bump: bump,
       email: email,
-      name: name
+      name: name,
+      provider: 'paypal',
+      amount_minor: paidMinor,
+      currency: (captured[0]?.amount?.currency_code || unit?.amount?.currency_code || '').toLowerCase(),
+      // PayPal collects a delivery address when the printed workbook is added
+      shipping: shippingText(unit?.shipping)
     });
     // processEnrolment already returns a JSON response; we want to add the order details too.
     const enrolJson = await enrolResp.json();
+    if (enrolJson.ok === false) {
+      // The money IS taken. Never tell the buyer their payment failed: send them
+      // to the thank-you page and leave the enrolment for the team (logged here,
+      // and the order is in PayPal with the buyer's email).
+      console.error('[PayPal capture] PAID but enrolment failed', orderId, email, JSON.stringify(enrolJson));
+    }
 
     return jsonResponse({
-      ok: enrolJson.ok !== false,
+      ok: true,
+      enrolled: enrolJson.ok !== false,
       order_id: orderId,
       capture_id: unit?.payments?.captures?.[0]?.id || null,
       course_id: courseId,
@@ -1256,7 +1259,10 @@ async function handleStripeWebhook(request, env) {
       course_id: session.metadata?.course_id,
       bump: session.metadata?.bump === '1',
       email: session.customer_details?.email || session.customer_email,
-      name: session.customer_details?.name || ''
+      name: session.customer_details?.name || '',
+      provider: 'stripe',
+      amount_minor: session.amount_total || 0,
+      currency: session.currency || ''
     });
   }
 
@@ -1269,7 +1275,10 @@ async function handleStripeWebhook(request, env) {
       course_id: md.course_id,
       bump: md.bump === '1',
       email: md.email || intent.receipt_email || '',
-      name: name
+      name: name,
+      provider: 'stripe',
+      amount_minor: intent.amount_received || intent.amount || 0,
+      currency: intent.currency || ''
     });
   }
 
@@ -1291,32 +1300,30 @@ async function processEnrolment(env, opts) {
     return jsonResponse({ ok: false, error: 'unknown-course' }, 400);
   }
 
-  const levelId = env[course.wlm_level_env];
-  if (!levelId) {
-    console.error('[Stripe webhook] Missing WLM level env var', course.wlm_level_env);
-    return jsonResponse({ ok: false, error: 'wlm-level-not-configured' }, 500);
-  }
-
-  const workbookLevelEnv = course.workbook?.wlm_level_env;
-  const workbookLevelId = workbookLevelEnv ? env[workbookLevelEnv] : null;
-
-  const enrolment = await enrollInWishlistMember(env, {
+  // Since the ISSPF cutover (Nov 2026) the old WordPress / WishList Member API
+  // is gone, so buyers are enrolled on the ISSPF LMS (learn.isspf.com). The LMS
+  // creates or finds the learner, enrols them, emails a new buyer a link to set
+  // their password, and emails the ISSPF team when a printed workbook needs an
+  // address. Calling it twice with the same reference does nothing twice.
+  const enrolment = await enrollOnLms(env, {
+    product: opts.course_id,
+    reference: opts.reference_id,
+    provider: opts.provider || '',
     email: opts.email,
     name: opts.name,
-    levelId: levelId,
-    sessionId: opts.reference_id,
-    courseId: opts.course_id,
-    addWorkbook: opts.bump,
-    workbookLevelId: workbookLevelId
+    amount_minor: opts.amount_minor || 0,
+    currency: opts.currency || '',
+    workbook: !!opts.bump,
+    shipping: opts.shipping || ''
   });
 
   if (!enrolment.ok) {
-    console.error('[Stripe webhook] WLM enrolment failed for', opts.reference_id, enrolment.error);
-    // Return 200 anyway so Stripe doesn't retry — log internally for manual follow-up
-    return jsonResponse({ ok: false, error: 'wlm-enrolment-failed', reference_id: opts.reference_id, message: enrolment.error }, 200);
+    console.error('[Enrol] LMS enrolment failed for', opts.reference_id, opts.email, JSON.stringify(enrolment));
+    // 500 so Stripe retries the webhook (safe: the LMS ignores a repeated reference).
+    return jsonResponse({ ok: false, error: 'lms-enrolment-failed', reference_id: opts.reference_id, detail: enrolment }, 500);
   }
 
-  return jsonResponse({ ok: true, reference_id: opts.reference_id, wlm_user_id: enrolment.user_id });
+  return jsonResponse({ ok: true, reference_id: opts.reference_id, lms: enrolment });
 }
 
 async function verifyStripeSignature(signatureHeader, rawBody, secret) {
@@ -1368,120 +1375,65 @@ function constantTimeEquals(a, b) {
 
 
 // ─────────────────────────────────────────────────────────────
-// WISHLIST MEMBER ENROLMENT
+// LMS ENROLMENT (learn.isspf.com)
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Enrol a buyer in a WishlistMember level via WLM's API.
- *
- * WLM API documentation: https://wishlistmember.com/wlm-api-overview/
- * The "Add Member" endpoint expects POST to /wlmapi/v1.0/users with form data:
- *   - email (required)
- *   - levels (CSV of level IDs)
- *   - first_name, last_name (optional)
- *   - send_welcome_email (optional, 1/0)
+ * Enrol a buyer on the ISSPF LMS: POST {LMS_SALE_URL} with a bearer key.
+ * The LMS maps the product key (pro-youth-gk / senior-pro-masters-gk) to its
+ * own courses, so this file never needs course ids from the LMS.
  *
  * Env vars required:
- *   WLM_API_BASE_URL — e.g. https://www.isspf.com/wlmapi/v1.0
- *   WLM_API_KEY      — generated in WLM > Settings > Advanced > API
+ *   LMS_SALE_URL — https://learn.isspf.com/api/external-sale/ (wrangler.jsonc)
+ *   LMS_SALE_KEY — SECRET, same value as VL_EXTERNAL_SALE_KEY on the LMS
  */
-async function enrollInWishlistMember(env, opts) {
-  const apiBase = (env.WLM_API_BASE_URL || '').replace(/\/$/, '');
-  const apiKey = env.WLM_API_KEY || '';
-  if (!apiBase || !apiKey) {
-    return { ok: false, error: 'wlm-not-configured' };
-  }
+/** A PayPal shipping block as plain lines, for the team's workbook email. */
+function shippingText(shipping) {
+  if (!shipping || !shipping.address) return '';
+  const a = shipping.address;
+  return [shipping.name?.full_name, a.address_line_1, a.address_line_2, a.admin_area_2,
+          a.admin_area_1, a.postal_code, a.country_code].filter(Boolean).join(', ');
+}
 
-  // Split name into first/last
+async function enrollOnLms(env, opts) {
+  const url = env.LMS_SALE_URL || '';
+  const key = env.LMS_SALE_KEY || '';
+  if (!url || !key) return { ok: false, error: 'lms-not-configured' };
+
   const nameParts = (opts.name || '').trim().split(/\s+/);
-  const firstName = nameParts[0] || '';
-  const lastName = nameParts.slice(1).join(' ') || '';
-
-  // Build levels list (course + workbook if bump)
-  // workbookLevelId is now passed in from the caller (course-specific Youth vs Senior workbook)
-  const levels = [opts.levelId];
-  if (opts.addWorkbook && opts.workbookLevelId) levels.push(opts.workbookLevelId);
-
-  const form = new URLSearchParams();
-  form.append('email', opts.email);
-  form.append('levels', levels.join(','));
-  if (firstName) form.append('first_name', firstName);
-  if (lastName) form.append('last_name', lastName);
-  form.append('send_welcome_email', '1');
-  // Stripe session ID as a custom field for tracking — WLM may or may not store this depending on config
-  form.append('custom_field_stripe_session', opts.sessionId);
-
+  const body = {
+    product: opts.product,
+    reference: opts.reference,
+    provider: opts.provider,
+    email: opts.email,
+    first_name: nameParts[0] || '',
+    last_name: nameParts.slice(1).join(' ') || '',
+    amount_minor: opts.amount_minor,
+    currency: opts.currency,
+    workbook: opts.workbook,
+    shipping: opts.shipping
+  };
   try {
-    const resp = await fetch(`${apiBase}/users`, {
+    const resp = await fetch(url, {
       method: 'POST',
       headers: {
-        'WLM3-API-KEY': apiKey,
-        'Content-Type': 'application/x-www-form-urlencoded',
+        'Authorization': 'Bearer ' + key,
+        'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
-      body: form.toString()
+      body: JSON.stringify(body)
     });
     const text = await resp.text();
     let data = null;
-    try { data = JSON.parse(text); } catch (e) { /* WLM may return non-JSON on error */ }
-
-    if (!resp.ok) {
-      console.error('[WLM] API error:', resp.status, text.substring(0, 400));
-
-      // If user already exists, try to add them to the level instead
-      if (text.includes('already') || text.includes('exists') || resp.status === 409) {
-        return await addExistingUserToLevel(env, opts.email, levels, opts.sessionId);
-      }
-
-      return { ok: false, error: 'wlm-api-error', status: resp.status, body: text.substring(0, 200) };
+    try { data = JSON.parse(text); } catch (e) { /* not JSON: an error page */ }
+    if (!resp.ok || !data || data.ok === false) {
+      return { ok: false, error: 'lms-api-error', status: resp.status, body: text.substring(0, 300) };
     }
-
-    const userId = data?.user?.id || data?.id || data?.user_id || null;
-    return { ok: true, user_id: userId };
+    return data;
   } catch (err) {
-    console.error('[WLM] Request failed:', err.message);
-    return { ok: false, error: 'wlm-request-failed', message: err.message };
+    return { ok: false, error: 'lms-request-failed', message: err.message };
   }
 }
-
-/**
- * Fallback when the user already exists in WLM — find them by email, then add the level.
- */
-async function addExistingUserToLevel(env, email, levels, sessionId) {
-  const apiBase = (env.WLM_API_BASE_URL || '').replace(/\/$/, '');
-  const apiKey = env.WLM_API_KEY || '';
-
-  try {
-    // Lookup user by email
-    const lookupResp = await fetch(`${apiBase}/users?email=${encodeURIComponent(email)}`, {
-      headers: { 'WLM3-API-KEY': apiKey, 'Accept': 'application/json' }
-    });
-    if (!lookupResp.ok) return { ok: false, error: 'wlm-lookup-failed', status: lookupResp.status };
-    const lookupData = await lookupResp.json();
-    const user = lookupData?.users?.[0] || lookupData?.user || (Array.isArray(lookupData) ? lookupData[0] : null);
-    const userId = user?.id || user?.user_id || null;
-    if (!userId) return { ok: false, error: 'wlm-user-not-found' };
-
-    // Add each level
-    for (const levelId of levels) {
-      const addForm = new URLSearchParams();
-      addForm.append('level_id', String(levelId));
-      const addResp = await fetch(`${apiBase}/users/${userId}/levels`, {
-        method: 'POST',
-        headers: { 'WLM3-API-KEY': apiKey, 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: addForm.toString()
-      });
-      if (!addResp.ok) {
-        const errBody = await addResp.text();
-        console.error('[WLM] Add level failed:', addResp.status, errBody.substring(0, 200));
-      }
-    }
-    return { ok: true, user_id: userId, existing: true };
-  } catch (err) {
-    return { ok: false, error: 'wlm-fallback-failed', message: err.message };
-  }
-}
-
 
 // ─────────────────────────────────────────────────────────────
 // ORDER SUMMARY (for thank-you page)
