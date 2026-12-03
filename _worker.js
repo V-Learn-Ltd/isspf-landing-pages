@@ -1095,7 +1095,10 @@ async function handlePaypalCreateOrder(request, env) {
       paypal: {
         experience_context: {
           brand_name: 'ISSPF',
-          shipping_preference: bump ? 'GET_FROM_FILE' : 'NO_SHIPPING',
+          // Always take the address on the buyer's PayPal account: ISSPF keeps it as
+          // location evidence for VAT, not only for posting a workbook. PayPal shows it
+          // as a delivery address, and the buyer can change it there.
+          shipping_preference: 'GET_FROM_FILE',
           user_action: 'PAY_NOW',
           return_url: 'https://go.isspf.com/smm/thank-you/',
           cancel_url: 'https://go.isspf.com/smm/' + courseIdToSlug(courseId) + '/'
@@ -1177,8 +1180,9 @@ async function handlePaypalCaptureOrder(request, env) {
       provider: 'paypal',
       amount_minor: paidMinor,
       currency: (captured[0]?.amount?.currency_code || unit?.amount?.currency_code || '').toLowerCase(),
-      // PayPal collects a delivery address when the printed workbook is added
-      shipping: shippingText(unit?.shipping)
+      // Every PayPal order now carries the buyer's address (see create order), but
+      // only a workbook order needs posting, so only then send it on to the LMS.
+      shipping: bump ? shippingText(unit?.shipping) : ''
     });
     // processEnrolment already returns a JSON response; we want to add the order details too.
     const enrolJson = await enrolResp.json();
