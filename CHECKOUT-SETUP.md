@@ -157,7 +157,7 @@ Then `git commit -am "Configure checkout env vars"` and `git push`. Cloudflare a
 
 1. **PayPal Smart Button** — currently a placeholder button on the checkout page. The "/api/paypal-*" endpoints need to be built. ETA: 2-3 hours Wednesday morning.
 2. **Cart abandonment sequence** — Meta CAPI fires `InitiateCheckout` and `AddToCart`, so retargeting audiences exist, but no email-based abandonment yet. Recommend Klaviyo-style 1h/24h/72h sequence triggered by `InitiateCheckout` event for cold visitors who didn't complete.
-3. **GKSCIENCE25 (or replacement code)** — `COUPONS` block in `_worker.js` is empty. Decide whether you want a discount on top of the £49 tripwire (most likely answer: no, because the £49 IS the discount). If yes, add code to the `COUPONS` object and redeploy.
+3. **Discount codes** live in the ISSPF LMS console (Console > Discount codes), since 3 Dec 2026. The worker asks the LMS (`/api/external-coupon/`, same `LMS_SALE_KEY`) every time a code is typed or a payment is made, so codes are added, ended and stopped there with no redeploy. Only codes for everyone work here (not a learner's or a group's own code, and not "once per buyer" codes). Tick the goalkeeper course(s) on the code, or it will also work on every LMS course. Each sale that used a code counts one use in the console.
 
 ---
 

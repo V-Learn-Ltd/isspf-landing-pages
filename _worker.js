@@ -713,29 +713,44 @@ const COURSE_CONFIG = {
 };
 
 /**
- * Coupon codes — keyed UPPERCASE.
- * Add/remove codes here. Redeploy worker for changes to take effect.
- * `applies_to`: 'all' or array of course_ids.
+ * Discount codes live in the ISSPF LMS console (Console > Discount codes), not
+ * here (3 Dec 2026). Every check asks the LMS: POST {LMS_COUPON_URL} with the
+ * same bearer key as the enrolment call. The LMS says whether the code is in
+ * date, not used up and good for this product, and gives the percent.
+ * The answer is never cached, so a code staff stop or end in the console stops
+ * working here straight away. If the LMS cannot be reached the code is refused
+ * (the buyer can still pay full price, or try again): there is no second list
+ * here to drift out of step with the console.
+ *
+ * Returns { ok: true, percent, code } or { ok: false, message }.
  */
-const COUPONS = {
-  // GKSCIENCE25 — 25% off both courses. Used in the email sequence.
-  // Add an 'expires' ISO date if you want it to auto-disable.
-  'GKSCIENCE25': { percent: 25, applies_to: 'all' },
-  'GKSCIENCE35': { percent: 35, applies_to: 'all' },
-  // GKBLACK50: Black Friday 2026, 50% off both GK courses. Ends midnight Monday
-  // 30 Nov in the latest time zone (UTC-10), i.e. 10:00 UTC Tuesday 1 Dec.
-  'GKBLACK50': { percent: 50, applies_to: 'all', expires: '2026-12-01T10:00:00Z' },
-  // GKBF50-7Q4M: private Black Friday price (50% off) for one student who
-  // missed GKBLACK50. Not advertised anywhere. Ends end of Friday 4 Dec 2026,
-  // UK time (midnight = 00:00 UTC Saturday 5 Dec).
-  'GKBF50-7Q4M': { percent: 50, applies_to: 'all', expires: '2026-12-05T00:00:00Z' }
-};
-
-// True when a coupon has an 'expires' date that has passed. Checked everywhere a
-// coupon is applied (not only in /api/validate-coupon), so an expired code can't
-// be used by posting straight to the checkout endpoints.
-function couponExpired(coupon) {
-  return !!(coupon && coupon.expires && Date.now() > new Date(coupon.expires).getTime());
+async function resolveCoupon(env, code, courseId) {
+  code = String(code || '').trim().toUpperCase();
+  if (!code) return { ok: false, message: 'No code provided' };
+  const url = env.LMS_COUPON_URL ||
+    (env.LMS_SALE_URL || '').replace(/external-sale\/?$/, 'external-coupon/');
+  const key = env.LMS_SALE_KEY || '';
+  if (!url || !key || !COURSE_CONFIG[courseId]) {
+    return { ok: false, message: 'Code not valid for this course' };
+  }
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+                 'Accept': 'application/json' },
+      body: JSON.stringify({ code: code, product: courseId }),
+      signal: AbortSignal.timeout(8000)
+    });
+    const data = await resp.json().catch(() => null);
+    if (!resp.ok || !data) throw new Error('lms ' + resp.status);
+    if (data.ok && Number(data.percent) > 0 && Number(data.percent) <= 100) {
+      return { ok: true, percent: Number(data.percent), code: String(data.code || code).toUpperCase() };
+    }
+    return { ok: false, message: data.message || 'Code not recognised' };
+  } catch (err) {
+    console.error('[Coupon] LMS check failed:', err.message);
+    return { ok: false, message: "We couldn't check that code just now. Please try again in a minute." };
+  }
 }
 
 
@@ -762,10 +777,10 @@ async function handleCreateCheckoutSession(request, env) {
   let unitAmount = priceRow.unit;
   let appliedCoupon = null;
   if (couponCode) {
-    const coupon = COUPONS[couponCode];
-    if (coupon && !couponExpired(coupon) && (coupon.applies_to === 'all' || (Array.isArray(coupon.applies_to) && coupon.applies_to.includes(courseId)))) {
+    const coupon = await resolveCoupon(env, couponCode, courseId);
+    if (coupon.ok) {
       unitAmount = Math.round(unitAmount * (1 - coupon.percent / 100));
-      appliedCoupon = couponCode;
+      appliedCoupon = coupon.code;
     }
   }
 
@@ -902,10 +917,10 @@ async function handleCreatePaymentIntent(request, env) {
   let unitAmount = basePrice;
   let appliedCoupon = null;
   if (couponCode) {
-    const coupon = COUPONS[couponCode];
-    if (coupon && !couponExpired(coupon) && (coupon.applies_to === 'all' || (Array.isArray(coupon.applies_to) && coupon.applies_to.includes(courseId)))) {
+    const coupon = await resolveCoupon(env, couponCode, courseId);
+    if (coupon.ok) {
       unitAmount = Math.round(unitAmount * (1 - coupon.percent / 100));
-      appliedCoupon = couponCode;
+      appliedCoupon = coupon.code;
     }
   }
 
@@ -1043,10 +1058,10 @@ async function handlePaypalCreateOrder(request, env) {
   let unitAmount = basePrice;
   let appliedCoupon = null;
   if (couponCode) {
-    const coupon = COUPONS[couponCode];
-    if (coupon && !couponExpired(coupon) && (coupon.applies_to === 'all' || (Array.isArray(coupon.applies_to) && coupon.applies_to.includes(courseId)))) {
+    const coupon = await resolveCoupon(env, couponCode, courseId);
+    if (coupon.ok) {
       unitAmount = Math.round(unitAmount * (1 - coupon.percent / 100));
-      appliedCoupon = couponCode;
+      appliedCoupon = coupon.code;
     }
   }
 
@@ -1165,7 +1180,7 @@ async function handlePaypalCaptureOrder(request, env) {
     const custom = (unit?.payments?.captures?.[0]?.custom_id || unit?.custom_id || '').split('|');
     const courseId = custom[0] || '';
     const bump = custom[1] === '1';
-    // const coupon = custom[2] || null;
+    const coupon = custom[2] || '';
     const email = custom[3] || data.payer?.email_address || '';
     const firstName = data.payer?.name?.given_name || '';
     const lastName = data.payer?.name?.surname || '';
@@ -1182,6 +1197,7 @@ async function handlePaypalCaptureOrder(request, env) {
       email: email,
       name: name,
       provider: 'paypal',
+      coupon: coupon,
       amount_minor: paidMinor,
       currency: (captured[0]?.amount?.currency_code || unit?.amount?.currency_code || '').toLowerCase(),
       // Every PayPal order now carries the buyer's address (see create order), but
@@ -1221,17 +1237,12 @@ async function handlePaypalCaptureOrder(request, env) {
 async function handleValidateCoupon(request, env) {
   let body;
   try { body = await request.json(); } catch (e) { return jsonResponse({ ok: false, message: 'Invalid request' }, 400); }
-  const code = String(body.code || '').trim().toUpperCase();
+  const code = String(body.code || '').trim();
   const courseId = String(body.course_id || '').trim();
   if (!code) return jsonResponse({ ok: false, message: 'No code provided' }, 400);
-  const coupon = COUPONS[code];
-  if (!coupon) return jsonResponse({ ok: false, message: 'Code not recognised' });
-  if (couponExpired(coupon)) return jsonResponse({ ok: false, message: 'This code has expired' });
-  if (coupon.applies_to !== 'all') {
-    const list = Array.isArray(coupon.applies_to) ? coupon.applies_to : [coupon.applies_to];
-    if (!list.includes(courseId)) return jsonResponse({ ok: false, message: 'Code not valid for this course' });
-  }
-  return jsonResponse({ ok: true, percent: coupon.percent, code: code });
+  const coupon = await resolveCoupon(env, code, courseId);
+  if (!coupon.ok) return jsonResponse({ ok: false, message: coupon.message });
+  return jsonResponse({ ok: true, percent: coupon.percent, code: coupon.code });
 }
 
 
@@ -1269,6 +1280,7 @@ async function handleStripeWebhook(request, env) {
       email: session.customer_details?.email || session.customer_email,
       name: session.customer_details?.name || '',
       provider: 'stripe',
+      coupon: session.metadata?.coupon || '',
       amount_minor: session.amount_total || 0,
       currency: session.currency || ''
     });
@@ -1285,6 +1297,7 @@ async function handleStripeWebhook(request, env) {
       email: md.email || intent.receipt_email || '',
       name: name,
       provider: 'stripe',
+      coupon: md.coupon || '',
       amount_minor: intent.amount_received || intent.amount || 0,
       currency: intent.currency || ''
     });
@@ -1322,7 +1335,9 @@ async function processEnrolment(env, opts) {
     amount_minor: opts.amount_minor || 0,
     currency: opts.currency || '',
     workbook: !!opts.bump,
-    shipping: opts.shipping || ''
+    shipping: opts.shipping || '',
+    // the code used, so the console counts the use against it
+    coupon: opts.coupon || ''
   });
 
   if (!enrolment.ok) {
@@ -1419,7 +1434,8 @@ async function enrollOnLms(env, opts) {
     amount_minor: opts.amount_minor,
     currency: opts.currency,
     workbook: opts.workbook,
-    shipping: opts.shipping
+    shipping: opts.shipping,
+    coupon: opts.coupon || ''
   };
   try {
     const resp = await fetch(url, {
