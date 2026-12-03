@@ -724,7 +724,11 @@ const COUPONS = {
   'GKSCIENCE35': { percent: 35, applies_to: 'all' },
   // GKBLACK50: Black Friday 2026, 50% off both GK courses. Ends midnight Monday
   // 30 Nov in the latest time zone (UTC-10), i.e. 10:00 UTC Tuesday 1 Dec.
-  'GKBLACK50': { percent: 50, applies_to: 'all', expires: '2026-12-01T10:00:00Z' }
+  'GKBLACK50': { percent: 50, applies_to: 'all', expires: '2026-12-01T10:00:00Z' },
+  // GKBF50-7Q4M: private Black Friday price (50% off) for one student who
+  // missed GKBLACK50. Not advertised anywhere. Ends end of Friday 4 Dec 2026,
+  // UK time (midnight = 00:00 UTC Saturday 5 Dec).
+  'GKBF50-7Q4M': { percent: 50, applies_to: 'all', expires: '2026-12-05T00:00:00Z' }
 };
 
 // True when a coupon has an 'expires' date that has passed. Checked everywhere a
