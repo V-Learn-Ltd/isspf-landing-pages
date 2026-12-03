@@ -209,6 +209,7 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
     box-shadow: 0 0 0 3px rgba(43,181,224,0.18);
   }
   .field-full { width: 100%; margin-bottom: 14px; }
+  .addr-label { font-size: 13px; font-weight: 600; color: var(--text-dark); margin: 4px 0 8px; }
 
   /* PAYMENT METHOD RADIO */
   .pay-method {
@@ -430,6 +431,15 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
 
           <!-- STRIPE CARD ELEMENT -->
           <div id="card-pane">
+            <!-- BILLING ADDRESS: kept on the Stripe payment as location evidence for VAT.
+                 PayPal buyers skip this: PayPal passes the address on their account. -->
+            <div class="addr-label">Billing address</div>
+            <input type="text" class="field field-full" id="addr-line1" placeholder="Address" autocomplete="address-line1" />
+            <div class="field-row">
+              <input type="text" class="field" id="addr-city" placeholder="Town or city" autocomplete="address-level2" />
+              <input type="text" class="field" id="addr-postcode" placeholder="Postcode / ZIP" autocomplete="postal-code" />
+            </div>
+            <select class="field field-full" id="addr-country" autocomplete="country" aria-label="Country"></select>
             <div id="card-element" class="stripe-field"></div>
             <div class="stripe-error" id="card-error"></div>
           </div>
@@ -580,12 +590,29 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
     document.getElementById('pay-btn').textContent = 'Pay ' + fmt(getCurrentTotal()) + ' · Enrol now';
   }
 
+  /* BILLING ADDRESS: country list (names in the buyer's browser language) */
+  const ADDR_COUNTRIES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+  (function fillCountries() {
+    const sel = document.getElementById('addr-country');
+    let names = null;
+    try { names = new Intl.DisplayNames([navigator.language || 'en', 'en'], { type: 'region' }); } catch (e) {}
+    const rows = ADDR_COUNTRIES.map(c => [c, (names && names.of(c)) || c])
+      .sort((a, b) => a[1].localeCompare(b[1]));
+    sel.innerHTML = '<option value="">Country</option>' +
+      rows.map(r => '<option value="' + r[0] + '">' + r[1].replace(/</g, '') + '</option>').join('');
+  })();
+  function setAddressCountry(code) {
+    const sel = document.getElementById('addr-country');
+    if (code && !sel.value && ADDR_COUNTRIES.indexOf(code) !== -1) sel.value = code;
+  }
+
   /* GEOIP */
   function setCurrencyFromGeoIP() {
     if (typeof geoip2 === 'undefined') { boot(); return; }
     geoip2.country(
       function (loc) {
         const code = (loc && loc.country && loc.country.iso_code) || '';
+        setAddressCountry(code);
         activeCcy = COUNTRY_TO_CCY[code] || DEFAULT_CCY;
         activePricing = PRICING[activeCcy] || PRICING[DEFAULT_CCY];
         boot();
@@ -697,7 +724,7 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
       stripe = Stripe(stripePublishableKey);
       const elements = stripe.elements();
       cardElement = elements.create('card', {
-        hidePostalCode: false,
+        hidePostalCode: true,
         style: {
           base: { fontSize: '15px', color: '#111111', fontFamily: 'Inter, sans-serif', '::placeholder': { color: '#9a9a9a' } },
           invalid: { color: '#ED1C24' }
@@ -785,6 +812,16 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
     const firstName = document.getElementById('first-name').value.trim();
     const lastName = document.getElementById('last-name').value.trim();
     if (!email || !firstName) { alert('Please enter your first name and email.'); return; }
+    const address = {
+      line1: document.getElementById('addr-line1').value.trim(),
+      city: document.getElementById('addr-city').value.trim(),
+      postal_code: document.getElementById('addr-postcode').value.trim(),
+      country: document.getElementById('addr-country').value
+    };
+    if (!address.line1 || !address.city || !address.country) {
+      alert('Please enter your billing address, town or city, and country.');
+      return;
+    }
     if (!stripe || !cardElement) { alert('Payment system not ready. Please refresh.'); return; }
 
     /* Join this buyer's email to their stored Meta click id. The card path is a click
@@ -822,7 +859,7 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
       const result = await stripe.confirmCardPayment(data.client_secret, {
         payment_method: {
           card: cardElement,
-          billing_details: { name: (firstName + ' ' + lastName).trim(), email: email }
+          billing_details: { name: (firstName + ' ' + lastName).trim(), email: email, address: address }
         }
       });
 
