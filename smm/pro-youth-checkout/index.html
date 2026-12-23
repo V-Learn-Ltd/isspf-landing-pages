@@ -350,14 +350,12 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
   }
   .sticky-cta-apply:hover { background: var(--accent-red-hover); }
   .sticky-cta-apply:disabled { background: var(--accent-green); cursor: default; }
-  body { padding-bottom: 76px; }
   @media (max-width: 600px) {
     .sticky-cta { padding: 10px 14px; }
     .sticky-cta-text { font-size: 14px; line-height: 1.7; }
     .sticky-cta-text mark { padding: 2px 5px; }
     .sticky-cta-desktop { display: none; }
     .sticky-cta-apply { padding: 10px 16px; font-size: 12px; }
-    body { padding-bottom: 72px; }
   }
 </style>
 <!-- Microsoft Clarity -->
@@ -373,14 +371,6 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
 <script src="/shared/fb-click.js" defer></script>
 </head>
 <body>
-
-<!-- DISCOUNT BAR: same offer as the sales page, always on screen. No timer. GKBLACK50 ends midnight Monday 30 Nov 2026. -->
-<div class="sticky-cta" id="stickyCta">
-  <div class="sticky-cta-inner">
-    <span class="sticky-cta-text"><mark>50% off</mark> the Pro-Youth course with <mark>GKBLACK50</mark><span class="sticky-cta-desktop"> until midnight on Monday</span></span>
-    <button type="button" class="sticky-cta-apply" id="barApply">Apply code</button>
-  </div>
-</div>
 
 <!-- CONTACT BAR -->
 <div class="contact-bar">
@@ -409,7 +399,7 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
             Only: <span class="price-amount"><span class="priceDiscount">£249</span></span>
             <span class="price-anchor" id="line-anchor" style="display:none;"><span class="priceFull">£249</span></span>
           </div>
-          <div class="price-saving" id="line-savings">You save <span class="priceSavings">£62</span> with code <span class="savingsCode">GKBLACK50</span></div>
+          <div class="price-saving" id="line-savings">You save <span class="priceSavings">£62</span> with code <span class="savingsCode"></span></div>
 
           <!-- PAYMENT INSTRUCTION -->
           <p class="pay-help">Pay securely with <strong>Credit Card</strong> or choose <strong>PayPal Pay Later</strong> to spread the cost in monthly instalments:</p>
@@ -577,9 +567,6 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
     const basePrice = activePricing.price;
     const afterCoupon = couponPercent > 0 ? Math.round(basePrice * (100 - couponPercent)) / 100 : basePrice;
     const couponActive = couponPercent > 0;
-    const barApply = document.getElementById('barApply');
-    barApply.disabled = couponActive;
-    barApply.textContent = couponActive ? 'Applied' : 'Apply code';
     document.querySelectorAll('.priceFull').forEach(el => el.textContent = fmt(basePrice));
     document.querySelectorAll('.priceDiscount').forEach(el => el.textContent = fmt(afterCoupon));
     document.querySelectorAll('.priceSavings').forEach(el => el.textContent = fmt(basePrice - afterCoupon));
@@ -795,14 +782,6 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
       appliedCoupon = null; couponPercent = 0;
       errored.textContent = 'Could not validate code. Try again.'; errored.style.display = 'block';
     }
-  });
-
-  /* DISCOUNT BAR */
-  document.getElementById('barApply').addEventListener('click', () => {
-    const input = document.getElementById('coupon-input');
-    input.classList.add('shown');
-    input.value = 'GKBLACK50';
-    input.dispatchEvent(new Event('change'));
   });
 
   /* PAY */
