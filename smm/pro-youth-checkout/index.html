@@ -369,6 +369,8 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
 <!-- Meta click-id capture. Posts fbclid to /api/fb-click so a sale can be matched
      back to the ad on more than hashed email alone. See shared/fb-click.js. -->
 <script src="/shared/fb-click.js" defer></script>
+<!-- SignalSend: links the sign-up or sale to the visit that brought it. See shared/signalsend.js. -->
+<script src="/shared/signalsend.js" defer></script>
 </head>
 <body>
 
@@ -815,6 +817,9 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
     metaCapi('AddPaymentInfo', { content_name: PRODUCT.course_name, content_ids: [PRODUCT.course_id], content_type: 'product', value: getCurrentTotal(), currency: activeCcy });
 
     try {
+      // SignalSend's ID for this order, so the sale can be linked to its ad. Null when there isn't one.
+      const sfCheckout = typeof window.vlCheckoutId === 'function' ? await window.vlCheckoutId() : null;
+
       // 1) Create PaymentIntent server-side
       const r = await fetch('/api/create-payment-intent', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -823,7 +828,8 @@ metaCapi('InitiateCheckout',{content_name:'Pro-Youth Goalkeeper Coaching Science
           email, first_name: firstName, last_name: lastName,
           affwp_affiliate_id: getCookie('affwp_affiliate_id') || null,
           affwp_visit_id: getCookie('affwp_visit_id') || null,
-          fbp: getCookie('_fbp') || null, fbc: getCookie('_fbc') || null
+          fbp: getCookie('_fbp') || null, fbc: getCookie('_fbc') || null,
+          sf_checkout: sfCheckout
         })
       });
       const data = await r.json();

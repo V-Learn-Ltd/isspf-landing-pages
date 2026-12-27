@@ -166,6 +166,23 @@ Or inspect the cookie `ab_gk_report` in Application → Cookies.
 2. Optionally rename the winner: `mv gk-report/variant-b.html gk-report/index.html` (if B won)
 3. Push
 
+## SignalSend tracking (off until switched on)
+
+Links report sign-ups and card sales to the ad that brought them. `_worker.js` adds SignalSend's script and a
+"Tracking choices" control to every page, but only when `SF_TRACKING_TAG` in `wrangler.jsonc` is exactly `on`.
+
+- **Report forms:** `shared/signalsend.js` adds a hidden `sf_signup` ID as the form is sent.
+- **Card payments:** the same file gets one ID per order, and the Worker puts it on the Stripe payment as `sf_checkout`.
+- **If anything is missing, slow or blocked**, the form or payment goes through without an ID. The longest wait is 1.5 seconds.
+- **PayPal sales** are not linked. AffiliateWP tracking carries on as before.
+
+**Before turning it on:** go.isspf.com must be registered as a website in ISSPF's SignalSend, SignalSend must accept
+`sf_signup` on its own forms, and the ads dashboard feed should be on, because it only includes later visits.
+
+**To turn it off:** set `SF_TRACKING_TAG` back to `off` and deploy.
+
+Test it with `node scripts/test-signalsend-tracking.mjs` (no packages needed; nothing is sent).
+
 ## Deployment
 
 Pushing to `main` triggers a Cloudflare Pages deploy automatically. The Worker (`_worker.js`) is bundled into the deployment and runs at the edge before serving any asset.
