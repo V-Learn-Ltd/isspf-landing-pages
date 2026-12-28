@@ -51,6 +51,12 @@
     //   FB_CLICK_INGEST_URL — defaults to
     //     https://isspf-ads-dashboard-production.up.railway.app/api/fb-click
 
+    // ── SIGNALSEND TRACKING (added 2026-12-27) ────────────────────────
+    // "on" adds SignalSend's tracking script and the "Tracking choices" control to every page.
+    // Anything else leaves the pages as they were. Turn it on only after go.isspf.com is
+    // registered in ISSPF's SignalSend and its dashboard feed is on; earlier visits are not fed.
+    "SF_TRACKING_TAG": "off",
+
     // ── CHECKOUT SYSTEM (added 2026-05-20) ────────────────────────────
     // Stripe Checkout + WishlistMember auto-enrolment. See CHECKOUT-SETUP.md.
     //

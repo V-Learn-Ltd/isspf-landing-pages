@@ -1,7 +1,7 @@
 /**
  * Cloudflare Pages Worker — A/B routing + AffiliateWP tracking + Meta CAPI
  *
- * Three responsibilities:
+ * Four responsibilities:
  *
  * 1. A/B test routing for selected paths (currently /gk-report)
  *    - Sticky 50/50 random assignment via cookie
@@ -21,6 +21,10 @@
  *      pixel is blocked (iOS, ad-blockers, cookie-consent rejection)
  *    - event_id is shared with the browser pixel call so Meta dedupes
  *
+ * 4. SignalSend tracking (off until SF_TRACKING_TAG is "on")
+ *    - Adds SignalSend's tracking script and a "Tracking choices" control to every page
+ *    - Puts the checkout ID (sf_checkout) on card payments, so a sale can be linked to its ad
+ *
  * Configuration (wrangler.jsonc vars + Cloudflare dashboard secrets):
  *   AFFWP_PARENT_URL         - https://learn.isspf.com (vars)
  *   AFFWP_REF_VAR            - "a" (vars)
@@ -31,6 +35,7 @@
  *   META_PIXEL_ID            - 856256648998431 (vars)
  *   META_CAPI_ACCESS_TOKEN   - Meta CAPI access token (secret)
  *   META_TEST_EVENT_CODE     - Optional, only set during Events Manager testing (secret)
+ *   SF_TRACKING_TAG          - "on" adds SignalSend's tracking script; anything else leaves pages alone (vars)
  */
 
 // ─────────────────────────────────────────────────────────────
@@ -247,7 +252,9 @@ export default {
       campaign && isHtml && !needsAffiliate
       && (creditLastForCampaign || !cookies['affwp_campaign']);
 
-    if (!needsAffiliate && !needsABCookie && !needsCampaignCookie) {
+    const needsTracking = isHtmlContent && signalSendIsOn(env);
+
+    if (!needsAffiliate && !needsABCookie && !needsCampaignCookie && !needsTracking) {
       return response;
     }
 
@@ -318,9 +325,47 @@ export default {
       }
     }
 
-    return newResponse;
+    return needsTracking ? addSignalSend(newResponse, path) : newResponse;
   },
 };
+
+
+// ─────────────────────────────────────────────────────────────
+// SIGNALSEND TRACKING (same approach as urban-sketch-landing-pages)
+// ─────────────────────────────────────────────────────────────
+
+/** Off unless SF_TRACKING_TAG is exactly "on", so a missing or mistyped setting never starts tracking. */
+function signalSendIsOn(env) {
+  return String(env.SF_TRACKING_TAG || '').trim().toLowerCase() === 'on';
+}
+
+const SF_TAG = '<!-- SignalSend Tracking --><script src="https://signals.isspf.com/static/js/sf-track.js" '
+  + 'data-sf-consent="policy" data-sf-consent-cookie="isspf_go_tracking_denied=1" '
+  + 'data-sf-attribution="auto" data-sf-attribution-endpoint="https://signals.isspf.com/track/v2/events" '
+  + 'data-sf-link-domains="go.isspf.com,learn.isspf.com,www.isspf.com" async></script><!-- End SignalSend -->';
+
+const SF_CHOICES = `<details id="sf-privacy" style="padding:1rem;text-align:center;font-size:13px;background:#0a0a0a;color:#b5b5b5">
+  <summary style="cursor:pointer">Tracking choices</summary>
+  <label><input type="checkbox" disabled> Don't track my visits to this site</label>
+  <p role="status"></p>
+  <a href="https://www.isspf.com/privacy/" style="color:inherit">Privacy policy</a>
+  <script src="/shared/signalsend-privacy.js" defer></script>
+</details>`;
+
+function addSignalSend(response, path) {
+  // The page a buyer sees after paying keeps the tracking but not the control, as on Urban Sketch.
+  const showChoices = !path.startsWith('/smm/thank-you');
+  return new HTMLRewriter()
+    .on('head', { element(el) { el.append(SF_TAG, { html: true }); } })
+    .on('body', { element(el) { if (showChoices) el.append(SF_CHOICES, { html: true }); } })
+    .transform(response);
+}
+
+/** SignalSend finds this on the payment and links the sale to the visit. Anything malformed is left off. */
+function appendSignalSendCheckout(form, body) {
+  const id = body.sf_checkout;
+  if (typeof id === 'string' && /^sfc_[0-9a-f]{32}$/.test(id)) form.append('metadata[sf_checkout]', id);
+}
 
 
 // ─────────────────────────────────────────────────────────────
@@ -958,6 +1003,7 @@ async function handleCreatePaymentIntent(request, env) {
   form.append('metadata[last_name]', lastName);
   form.append('metadata[unit_amount]', String(unitAmount));
   form.append('metadata[bump_amount]', String(bumpAmount));
+  appendSignalSendCheckout(form, body);
   if (body.affwp_affiliate_id) form.append('metadata[affwp_affiliate_id]', String(body.affwp_affiliate_id));
   if (body.affwp_visit_id) form.append('metadata[affwp_visit_id]', String(body.affwp_visit_id));
   if (body.fbp) form.append('metadata[fbp]', String(body.fbp));
