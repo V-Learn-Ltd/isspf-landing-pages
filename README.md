@@ -166,7 +166,7 @@ Or inspect the cookie `ab_gk_report` in Application → Cookies.
 2. Optionally rename the winner: `mv gk-report/variant-b.html gk-report/index.html` (if B won)
 3. Push
 
-## SignalSend tracking (off until switched on)
+## SignalSend tracking (on since 28 December 2026)
 
 Links report sign-ups and card sales to the ad that brought them. `_worker.js` adds SignalSend's script and a
 "Tracking choices" control to every page, but only when `SF_TRACKING_TAG` in `wrangler.jsonc` is exactly `on`.
@@ -176,10 +176,10 @@ Links report sign-ups and card sales to the ad that brought them. `_worker.js` a
 - **If anything is missing, slow or blocked**, the form or payment goes through without an ID. The longest wait is 1.5 seconds.
 - **PayPal sales** are not linked. AffiliateWP tracking carries on as before.
 
-**Before turning it on:** go.isspf.com must be registered as a website in ISSPF's SignalSend, SignalSend must accept
-`sf_signup` on its own forms, and the ads dashboard feed should be on, because it only includes later visits.
+**It relies on:** go.isspf.com being registered as a website in ISSPF's SignalSend, SignalSend accepting `sf_signup` on
+its own forms, and the ads dashboard feed being on. All three were in place when it was switched on.
 
-**To turn it off:** set `SF_TRACKING_TAG` back to `off` and deploy.
+**To turn it off:** set `SF_TRACKING_TAG` back to `off`, change the same word in the test below, and deploy.
 
 Test it with `node scripts/test-signalsend-tracking.mjs` (no packages needed; nothing is sent).
 

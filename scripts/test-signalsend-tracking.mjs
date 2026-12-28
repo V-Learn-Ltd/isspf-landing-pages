@@ -37,8 +37,8 @@ await check('off by default: missing, "off" and mistyped settings add nothing to
   for (const env of [{}, { SF_TRACKING_TAG: 'off' }, { SF_TRACKING_TAG: '' }, { SF_TRACKING_TAG: 'true' }]) for (const p of PAGES) await get(p, env);
   assert.deepEqual(appended, []);
 });
-await check('the setting that ships in wrangler.jsonc is off', () => {
-  assert.match(readFileSync('wrangler.jsonc', 'utf8'), /^\s*"SF_TRACKING_TAG": "off",$/m);
+await check('the setting that ships in wrangler.jsonc is on', () => {
+  assert.match(readFileSync('wrangler.jsonc', 'utf8'), /^\s*"SF_TRACKING_TAG": "on",$/m);
 });
 await check('on: every page gets the script once, with ISSPF addresses, and the choices control once', async () => {
   for (const p of PAGES) {
