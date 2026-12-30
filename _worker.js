@@ -1345,7 +1345,9 @@ async function handleStripeWebhook(request, env) {
       provider: 'stripe',
       coupon: md.coupon || '',
       amount_minor: intent.amount_received || intent.amount || 0,
-      currency: intent.currency || ''
+      currency: intent.currency || '',
+      // A printed workbook needs posting: send the team the address typed at the checkout.
+      shipping: md.bump === '1' ? await cardAddress(env, intent.payment_method, name) : ''
     });
   }
 
@@ -1456,6 +1458,26 @@ function constantTimeEquals(a, b) {
  *   LMS_SALE_URL — https://learn.isspf.com/api/external-sale/ (wrangler.jsonc)
  *   LMS_SALE_KEY — SECRET, same value as VL_EXTERNAL_SALE_KEY on the LMS
  */
+/**
+ * The billing address a card buyer typed at the checkout, for posting a printed book.
+ * It lives on the Stripe payment method, not on the webhook event. If Stripe can't be
+ * reached the buyer is still enrolled, and the address can be read in Stripe.
+ */
+async function cardAddress(env, paymentMethod, name) {
+  const id = typeof paymentMethod === 'string' ? paymentMethod : paymentMethod?.id;
+  if (!id) return '';
+  try {
+    const resp = await fetch('https://api.stripe.com/v1/payment_methods/' + id, {
+      headers: { 'Authorization': 'Bearer ' + env.STRIPE_SECRET_KEY },
+      signal: AbortSignal.timeout(8000)
+    });
+    const data = await resp.json();
+    const b = resp.ok && data.billing_details, a = b && b.address;
+    if (!a || !a.line1) { console.error('[Workbook] no billing address on', id); return ''; }
+    return [b.name || name, a.line1, a.line2, a.city, a.state, a.postal_code, a.country].filter(Boolean).join(', ');
+  } catch (e) { console.error('[Workbook] address lookup failed', id, e.message); return ''; }
+}
+
 /** A PayPal shipping block as plain lines, for the team's workbook email. */
 function shippingText(shipping) {
   if (!shipping || !shipping.address) return '';
