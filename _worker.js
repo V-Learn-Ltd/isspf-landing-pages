@@ -707,7 +707,7 @@ function parseCookies(cookieStr) {
 const COURSE_CONFIG = {
   'pro-youth-gk': {
     name: 'Pro-Youth Goalkeeper Coaching Science',
-    description: 'Professional Certificate in Goalkeeper Coaching Science (Pro-Youth Level) — 10 modules, 9 faculty. Lifetime access.',
+    description: 'Professional Certificate in Goalkeeper Coaching Science (Pro-Youth Level) — 10 modules, 9 faculty.',
     wlm_level_env: 'WLM_LEVEL_PRO_YOUTH',
     statement_descriptor: 'ISSPF-GKYSMM', // appears on buyer's bank statement (max 22 chars)
     prices: {
@@ -733,7 +733,7 @@ const COURSE_CONFIG = {
   },
   'senior-pro-masters-gk': {
     name: 'Senior Pro Masters Goalkeeper Coaching Science',
-    description: 'Professional Certificate in Goalkeeper Coaching Science (Senior Pro Masters Level) — 19 modules, 14 faculty. Lifetime access.',
+    description: 'Professional Certificate in Goalkeeper Coaching Science (Senior Pro Masters Level) — 19 modules, 14 faculty.',
     wlm_level_env: 'WLM_LEVEL_SENIOR',
     statement_descriptor: 'ISSPF-GKSSMM', // appears on buyer's bank statement (max 22 chars)
     prices: {
@@ -1347,7 +1347,7 @@ async function handleStripeWebhook(request, env) {
       amount_minor: intent.amount_received || intent.amount || 0,
       currency: intent.currency || '',
       // A printed workbook needs posting: send the team the address typed at the checkout.
-      shipping: md.bump === '1' ? await cardAddress(env, intent.payment_method, name) : ''
+      shipping: md.bump === '1' ? (stripeShippingText(intent.shipping) || await cardAddress(env, intent.payment_method, name)) : ''
     });
   }
 
@@ -1476,6 +1476,13 @@ async function cardAddress(env, paymentMethod, name) {
     if (!a || !a.line1) { console.error('[Workbook] no billing address on', id); return ''; }
     return [b.name || name, a.line1, a.line2, a.city, a.state, a.postal_code, a.country].filter(Boolean).join(', ');
   } catch (e) { console.error('[Workbook] address lookup failed', id, e.message); return ''; }
+}
+
+/** The posting address typed at the checkout, saved on the Stripe payment itself. */
+function stripeShippingText(s) {
+  const a = s && s.address;
+  if (!a || !a.line1) return '';
+  return [s.name, a.line1, a.line2, a.city, a.state, a.postal_code, a.country].filter(Boolean).join(', ');
 }
 
 /** A PayPal shipping block as plain lines, for the team's workbook email. */

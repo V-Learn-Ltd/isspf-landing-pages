@@ -209,6 +209,9 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
     box-shadow: 0 0 0 3px rgba(43,181,224,0.18);
   }
   .field-full { width: 100%; margin-bottom: 14px; }
+  /* Address fields: only when a printed book is ticked (Neil, 30 Dec 2026) */
+  body:not(.has-book) .with-book, body.by-paypal .with-book { display: none !important; }
+  body.by-paypal .ship-card, body:not(.by-paypal) .ship-paypal { display: none; }
   .addr-label { font-size: 13px; font-weight: 600; color: var(--text-dark); margin: 4px 0 8px; }
 
   /* PAYMENT METHOD RADIO */
@@ -422,16 +425,7 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
           </div>
 
           <!-- STRIPE CARD ELEMENT -->
-          <div id="card-pane">
-            <!-- BILLING ADDRESS: kept on the Stripe payment as location evidence for VAT.
-                 PayPal buyers skip this: PayPal passes the address on their account. -->
-            <div class="addr-label">Billing address</div>
-            <input type="text" class="field field-full" id="addr-line1" placeholder="Address" autocomplete="address-line1" />
-            <div class="field-row">
-              <input type="text" class="field" id="addr-city" placeholder="Town or city" autocomplete="address-level2" />
-              <input type="text" class="field" id="addr-postcode" placeholder="Postcode / ZIP" autocomplete="postal-code" />
-            </div>
-            <select class="field field-full" id="addr-country" autocomplete="country" aria-label="Country"></select>
+          <div id="card-pane" style="margin-bottom:18px">
             <div id="card-element" class="stripe-field"></div>
             <div class="stripe-error" id="card-error"></div>
           </div>
@@ -454,14 +448,27 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
             </div>
             <div class="bump-body">
               <div class="bump-image">
-                <img src="https://learn.isspf.com/wp-content/uploads/2025/09/gksw.png" alt="Workbook" loading="lazy" onerror="this.style.display='none'" />
+                <img src="workbook.png" alt="Workbook" loading="lazy" onerror="this.style.display='none'" />
               </div>
               <div class="bump-desc">
                 <p>Professionally printed companion to the course, shipped to your door. Chapter summaries, training prompts, weekly planning, reflection questions. Designed to turn what you watch into what you do on the pitch.</p>
+                <p class="ship-card">We'll post it to the address you give us on this page. It can take up to 21 days to arrive.</p>
+                <p class="ship-paypal">We'll post it to the address you choose in PayPal. It can take up to 21 days to arrive.</p>
               </div>
             </div>
             <div class="bump-price-tag">Add for just <span class="workbookPrice">£49.99</span> <span class="shipping">(includes shipping)</span></div>
           </label>
+
+          <!-- POSTING ADDRESS: only for card buyers who tick the printed book. PayPal passes its own. -->
+            <div class="with-book">
+            <div class="addr-label">Where should we post your workbook?</div>
+            <input type="text" class="field field-full" id="addr-line1" placeholder="Address" autocomplete="address-line1" />
+            <div class="field-row">
+              <input type="text" class="field" id="addr-city" placeholder="Town or city" autocomplete="address-level2" />
+              <input type="text" class="field" id="addr-postcode" placeholder="Postcode / ZIP" autocomplete="postal-code" />
+            </div>
+            <select class="field field-full" id="addr-country" autocomplete="country" aria-label="Country"></select>
+            </div>
 
           <!-- COUPON -->
           <div class="coupon-row">
@@ -484,14 +491,14 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
       <!-- RIGHT — IMAGE + BENEFITS -->
       <div class="right-col">
         <div class="course-img-card">
-          <img src="https://learn.isspf.com/wp-content/uploads/2020/04/Gk-senior-level-1024x675.jpg" alt="Senior Pro Masters Goalkeeper Coaching Science" onerror="this.parentElement.style.display='none'" />
+          <img src="course.jpg" alt="Senior Pro Masters Goalkeeper Coaching Science" onerror="this.parentElement.style.display='none'" />
         </div>
         <div class="benefits-card">
           <h3>What You Get Today:</h3>
           <ul class="benefits-list">
             <li><strong>Senior Pro Masters Goalkeeper Coaching Science</strong>19 modules of WHY-level performance science: periodisation, match-day, decision-making, set plays.</li>
             <li><strong>Elite Faculty</strong>14 lecturers whose roles have included Borussia Mönchengladbach, FC Barcelona, Nottingham Forest, and professional clubs across Europe.</li>
-            <li><strong>Lifetime Access</strong>Log in any time on any device. Re-watch any module across every season.</li>
+            <li><strong>Watch at Your Own Pace</strong>Log in on any device, and watch a module again before you plan your goalkeeper's next session.</li>
             <li><strong>Professional Certificate</strong>Awarded on completion. CV-ready.</li>
             <li><strong>30-Day Money-Back Guarantee</strong>Watch the first modules. If it's not what we promised, full refund, no friction.</li>
           </ul>
@@ -688,7 +695,7 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
         if (d.ok) {
           window.location.href = POST_PAYMENT_URL;
         } else {
-          document.getElementById('paypal-status').textContent = 'PayPal capture failed: ' + (d.error || 'unknown') + '. Please contact support@isspf.com';
+          document.getElementById('paypal-status').textContent = 'PayPal capture failed: ' + (d.error || 'unknown') + '. Please contact contact@isspf.com';
         }
       },
       onError: (err) => {
@@ -739,6 +746,7 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
       const isCard = e.target.value === 'card';
       document.getElementById('card-pane').style.display = isCard ? 'block' : 'none';
       document.getElementById('paypal-container').classList.toggle('shown', !isCard);
+      document.body.classList.toggle('by-paypal', !isCard);
       document.getElementById('pay-btn').style.display = isCard ? 'block' : 'none';
     });
   });
@@ -746,6 +754,7 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
   /* BUMP */
   document.getElementById('bump-workbook').addEventListener('change', (e) => {
     bumpChecked = e.target.checked;
+    document.body.classList.toggle('has-book', bumpChecked);
     recompute();
   });
 
@@ -783,6 +792,9 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
     }
   });
 
+  /* After a message about the address, take the buyer to the box it's about. */
+  function goTo(id) { const e = document.getElementById(id); e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); }
+
   /* PAY */
   document.getElementById('pay-btn').addEventListener('click', async () => {
     const btn = document.getElementById('pay-btn');
@@ -790,16 +802,19 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
     const firstName = document.getElementById('first-name').value.trim();
     const lastName = document.getElementById('last-name').value.trim();
     if (!email || !firstName) { alert('Please enter your first name and email.'); return; }
-    const address = {
+    const address = bumpChecked ? {
       line1: document.getElementById('addr-line1').value.trim(),
       city: document.getElementById('addr-city').value.trim(),
       postal_code: document.getElementById('addr-postcode').value.trim(),
       country: document.getElementById('addr-country').value
-    };
-    if (!address.line1 || !address.city || !address.country) {
-      alert('Please enter your billing address, town or city, and country.');
+    } : null;
+    if (address && (!address.line1 || !address.city || !address.country)) {
+      alert('Please enter your address, town or city, and country, so we know where to post your workbook.');
+      goTo(!address.line1 ? 'addr-line1' : !address.city ? 'addr-city' : 'addr-country');
       return;
     }
+    // Some addresses have no postcode, so ask once, then let the payment through.
+    if (address && !address.postal_code && !window.postcodeAsked) { window.postcodeAsked = true; alert("Please add your postcode or ZIP code, so we've got your full address. If your address doesn't have one, click the button again to pay."); goTo('addr-postcode'); return; }
     if (!stripe || !cardElement) { alert('Payment system not ready. Please refresh.'); return; }
 
     /* Join this buyer's email to their stored Meta click id. The card path is a click
@@ -841,8 +856,10 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
       const result = await stripe.confirmCardPayment(data.client_secret, {
         payment_method: {
           card: cardElement,
-          billing_details: { name: (firstName + ' ' + lastName).trim(), email: email, address: address }
-        }
+          billing_details: { name: (firstName + ' ' + lastName).trim(), email: email }
+        },
+        // Where to post the book. Not the card's own address, so the bank never compares the two.
+        ...(address && { shipping: { name: (firstName + ' ' + lastName).trim(), address } })
       });
 
       if (result.error) {
@@ -860,7 +877,7 @@ metaCapi('InitiateCheckout',{content_name:'Senior Pro Masters Goalkeeper Coachin
       } else {
         btn.disabled = false;
         btn.textContent = 'Pay ' + fmt(getCurrentTotal()) + ' · Enrol now';
-        alert('Payment status: ' + (result.paymentIntent?.status || 'unknown') + '. Please contact support@isspf.com');
+        alert('Payment status: ' + (result.paymentIntent?.status || 'unknown') + '. Please contact contact@isspf.com');
       }
     } catch (err) {
       btn.disabled = false;
