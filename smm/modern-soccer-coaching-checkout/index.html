@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enrol on the Certificate in Modern Soccer Coaching | ISSPF</title>
+<meta name="description" content="Secure enrolment for the Certificate in Modern Soccer Coaching." />
+<meta name="robots" content="noindex,nofollow" />
+
+<!-- Meta Pixel + CAPI -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','856256648998431');
+window.metaCapi=function(eventName,customData,userData){var eid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));try{fbq('track',eventName,customData||{},{eventID:eid});}catch(e){}try{fetch('/api/meta-capi',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({event_name:eventName,event_id:eid,event_source_url:location.href,custom_data:customData||{},user_data:userData||undefined})});}catch(e){}};
+metaCapi('PageView');
+metaCapi('InitiateCheckout',{content_name:'Certificate in Modern Soccer Coaching',content_category:'Course',content_ids:['modern-soccer-coaching'],content_type:'product'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=856256648998431&ev=PageView&noscript=1"/></noscript>
+
+<script src="//js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js" type="text/javascript"></script>
+<script src="https://js.stripe.com/v3/"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg-white: #ffffff;
+    --bg-stone: #f4f4f4;
+    --bg-banner: #e8e8e8;
+    --bg-dark: #0a0a0a;
+    --text-dark: #111111;
+    --text-muted-dark: #6b6b6b;
+    --text-cream: #ffffff;
+    --accent-red: #ED1C24;
+    --accent-red-hover: #c8161d;
+    --accent-orange: #f6a623;
+    --accent-green: #1b8a4d;
+    --accent-cyan: #2bb5e0;
+    --rule-light: rgba(0,0,0,0.10);
+    --field-border: #c9c9c9;
+    --field-focus: #2bb5e0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* CONTACT BAR */
+  .contact-bar {
+    background: var(--bg-dark); color: var(--text-cream);
+    padding: 14px 0;
+    text-align: center;
+    font-size: 15px;
+  }
+  .contact-bar a { color: var(--text-cream); text-decoration: none; font-weight: 600; }
+  .contact-bar a:hover { text-decoration: underline; }
+  .contact-bar .label { color: #cfcfcf; margin-right: 8px; }
+  .contact-bar .envelope { display: inline-block; margin-left: 8px; font-size: 14px; }
+
+  /* MAIN */
+  main { padding: 36px 0 64px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.4fr); gap: 40px; }
+  }
+
+  /* LEFT — form card */
+  .form-card {
+    background: var(--bg-white);
+    border: 1px solid var(--rule-light);
+    border-radius: 6px;
+    padding: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    overflow: hidden;
+  }
+  .course-banner {
+    background: var(--bg-banner);
+    padding: 24px 32px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .course-title {
+    font-size: clamp(18px, 2.4vw, 22px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-dark);
+    margin: 0;
+  }
+  .course-title small {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-muted-dark);
+    margin-top: 6px;
+  }
+  .form-body { padding: 28px 32px 32px; }
+
+  /* PRICE LINE */
+  .price-line {
+    text-align: center;
+    margin: 8px 0 28px;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  .price-line .price-amount {
+    color: var(--accent-orange);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .price-line .price-anchor {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 0.6em;
+    color: var(--text-muted-dark);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+  .price-saving {
+    text-align: center;
+    color: var(--accent-green);
+    font-size: 14px;
+    font-weight: 700;
+    margin: -12px 0 18px;
+    display: none;
+  }
+  .price-saving.shown { display: block; }
+
+  /* ORDER BUMP — workbook */
+  .bump {
+    display: block;
+    background: #fffdf3;
+    border: 2px solid #e6b800;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 0 0 28px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .bump:hover { background: #fffaeb; }
+  .bump-tag {
+    display: inline-block;
+    background: var(--accent-red); color: white;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 3px; margin-bottom: 8px;
+  }
+  .bump-row { display: flex; align-items: flex-start; gap: 12px; }
+  .bump-row input[type=checkbox] {
+    width: 20px; height: 20px;
+    margin: 2px 0 0; flex-shrink: 0;
+    accent-color: var(--accent-red);
+    cursor: pointer;
+  }
+  .bump-text { flex: 1; }
+  .bump-title { font-weight: 700; font-size: 15px; color: var(--text-dark); line-height: 1.3; }
+  .bump-sub { font-style: italic; font-weight: 600; font-size: 13px; color: var(--text-dark); margin-top: 4px; }
+  .bump-body { display: flex; gap: 12px; margin-top: 10px; }
+  @media (max-width: 600px) { .bump-body { flex-direction: column; } }
+  .bump-image { flex: 0 0 80px; max-width: 80px; }
+  .bump-image img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .bump-desc { font-size: 13px; line-height: 1.5; color: var(--text-dark); }
+  .bump-desc p { margin: 0 0 6px; }
+  .bump-price-tag {
+    margin-top: 10px;
+    font-size: 13px; font-weight: 700; color: var(--accent-red);
+  }
+  .bump-price-tag .shipping { font-weight: 500; color: var(--text-muted-dark); font-style: italic; }
+
+  /* PAY-WITH HELP TEXT */
+  .pay-help {
+    font-size: 14px; color: var(--text-muted-dark);
+    margin: 0 0 14px; line-height: 1.5;
+  }
+  .pay-help strong { color: var(--text-dark); font-weight: 700; }
+
+  /* FIELDS */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+  .field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--field-border);
+    border-radius: 4px;
+    font-family: inherit; font-size: 15px;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    transition: border 0.15s, box-shadow 0.15s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--field-focus);
+    box-shadow: 0 0 0 3px rgba(43,181,224,0.18);
+  }
+  .field-full { width: 100%; margin-bottom: 14px; }
+  /* Address fields: only when a printed book is ticked (Neil, 30 Dec 2026) */
+  body:not(.has-book) .with-book, body.by-paypal .with-book { display: none !important; }
+  .addr-label { font-size: 13px; font-weight: 600; color: var(--text-dark); margin: 4px 0 8px; }
+
+  /* PAYMENT METHOD RADIO */
+  .pay-method {
+    margin: 18px 0 10px;
+    display: flex; gap: 24px; align-items: center;
+    font-size: 14px;
+  }
+  .pay-method label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
+  .pay-method input[type=radio] { width: 16px; height: 16px; accent-color: var(--accent-red); cursor: pointer; }
+
+  /* STRIPE ELEMENT */
+  .stripe-field {
+    padding: 14px;
+    border: 1px solid var(--field-border);
+    border-radius: 4px;
+    background: var(--bg-white);
+    transition: border 0.15s, box-shadow 0.15s;
+  }
+  .stripe-field.focused {
+    border-color: var(--field-focus);
+    box-shadow: 0 0 0 3px rgba(43,181,224,0.18);
+  }
+  .stripe-error {
+    color: var(--accent-red);
+    font-size: 13px;
+    margin-top: 8px;
+    display: none;
+  }
+  .stripe-error.shown { display: block; }
+
+  /* PAYPAL CONTAINER (hidden by default) */
+  #paypal-container { display: none; margin-top: 14px; min-height: 50px; }
+  #paypal-container.shown { display: block; }
+  #paypal-coming-soon {
+    padding: 24px; background: #f0f0f0; border-radius: 4px; text-align: center;
+    font-size: 14px; color: var(--text-muted-dark);
+  }
+
+  /* COUPON */
+  .coupon-row { margin: 16px 0; font-size: 14px; }
+  .coupon-toggle { background: none; border: none; padding: 0; color: var(--accent-cyan); text-decoration: underline; cursor: pointer; font: inherit; }
+  .coupon-input {
+    display: none; margin-top: 8px;
+    width: 100%; padding: 10px 12px;
+    border: 1px solid var(--field-border); border-radius: 4px;
+    font: inherit; text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .coupon-input.shown { display: block; }
+  .coupon-applied { display: none; color: var(--accent-green); font-size: 13px; font-weight: 600; margin-top: 6px; }
+  .coupon-error { display: none; color: var(--accent-red); font-size: 13px; font-weight: 600; margin-top: 6px; }
+
+  /* PAY BUTTON */
+  .pay-button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px 24px;
+    background: var(--accent-red); color: white;
+    border: none; border-radius: 4px;
+    font-family: inherit; font-weight: 800; font-size: 16px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+  }
+  .pay-button:hover { background: var(--accent-red-hover); }
+  .pay-button:active { transform: translateY(1px); }
+  .pay-button:disabled { opacity: 0.6; cursor: wait; }
+
+  .below-button {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted-dark);
+    margin-top: 12px;
+    letter-spacing: 0.04em;
+  }
+  .below-button strong { color: var(--text-dark); }
+
+  /* RIGHT COLUMN */
+  .right-col { display: flex; flex-direction: column; gap: 20px; }
+  .course-img-card {
+    background: var(--bg-white);
+    border: 1px solid var(--rule-light);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .course-img-card img { display: block; width: 100%; height: auto; }
+
+  .benefits-card {
+    background: var(--bg-white);
+    border: 1px solid var(--rule-light);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .benefits-card h3 {
+    font-size: 18px; font-weight: 700;
+    text-align: center; margin: 0 0 16px;
+    color: var(--text-dark);
+  }
+  .benefits-list { list-style: none; padding: 0; margin: 0; }
+  .benefits-list li {
+    position: relative;
+    padding: 10px 0 10px 26px;
+    font-size: 14px; line-height: 1.5;
+    border-bottom: 1px solid #eee;
+  }
+  .benefits-list li:last-child { border-bottom: none; }
+  .benefits-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0; top: 10px;
+    color: var(--accent-red);
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .benefits-list li strong { display: block; color: var(--text-dark); font-weight: 700; margin-bottom: 2px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg-dark); color: #b8b8b8;
+    padding: 32px 0; text-align: center; font-size: 13px;
+  }
+  footer a { color: #b8b8b8; text-decoration: none; margin: 0 8px; }
+  footer a:hover { color: white; }
+  footer .tagline { color: var(--accent-red); font-style: italic; margin-top: 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  /* DISCOUNT BAR */
+  .sticky-cta {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,13,15,.96); padding: 12px 24px;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.3);
+  }
+  .sticky-cta::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--accent-red); }
+  .sticky-cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .sticky-cta-text { font-weight: 700; color: #fff; font-size: 16px; line-height: 1.5; }
+  .sticky-cta-text mark { background: #FFE500; color: #0D0D0F; font-weight: 800; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+  .sticky-cta-apply {
+    flex-shrink: 0; background: var(--accent-red); color: #fff; border: none; border-radius: 999px;
+    padding: 12px 26px; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  }
+  .sticky-cta-apply:hover { background: var(--accent-red-hover); }
+  .sticky-cta-apply:disabled { background: var(--accent-green); cursor: default; }
+  @media (max-width: 600px) {
+    .sticky-cta { padding: 10px 14px; }
+    .sticky-cta-text { font-size: 14px; line-height: 1.7; }
+    .sticky-cta-text mark { padding: 2px 5px; }
+    .sticky-cta-desktop { display: none; }
+    .sticky-cta-apply { padding: 10px 16px; font-size: 12px; }
+  }
+  h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 12px;text-wrap:balance}.lead{margin:0 0 24px;font-size:17px}
+  .form-body h2{font-size:18px;margin:26px 0 12px}.pbox{background:var(--bg-stone);border-radius:8px;padding:18px 20px}.pbox p{margin:0}.cn{font-weight:600}.cp{font-size:26px;font-weight:800;margin:4px 0!important}.once{color:var(--text-muted-dark);font-size:15px}
+  .logo-bar{background:#fff;padding:12px 0}.logo-bar img{display:block;height:44px;width:auto}.course-pic{display:block;width:100%;height:auto;border-radius:8px}.course-pic.desk{display:none;margin-bottom:20px}
+  @media(min-width:900px){.course-pic.phone{display:none}.course-pic.desk{display:block}}
+  .hint{font-size:14px;color:var(--text-muted-dark);margin:8px 0 14px}.hint.c{text-align:center}.pay-method{margin:0 0 6px;font-size:16px}
+  @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr)}}
+  .bump{margin:24px 0}.bump-title{font-size:16px}.bump-body img{width:96px;height:auto;align-self:flex-start;flex:none}.bump-desc{font-size:15px}.bump-desc>*{display:block;margin:0 0 8px}.bump-desc small{color:var(--text-muted-dark)}[hidden]{display:none!important}
+  .total{font-size:20px;font-weight:800;margin:0 0 4px}.pay-button{text-transform:none;letter-spacing:0;font-size:18px;margin-top:12px}#msg,#addr-msg{background:#fdecec;color:#9d0f15;border-radius:6px;padding:12px 14px;margin:12px 0 0;font-weight:600}#addr-msg{margin:0 0 12px}
+  #paypal-status{font-size:15px;text-align:center;margin-top:8px}.guar{background:#e9f6ee;border-radius:8px;padding:16px 18px;margin:20px 0 0}.guar p{margin:0}
+  .rev{margin:22px 0 0;border-left:4px solid var(--accent-red);padding:4px 0 4px 18px}.rev blockquote{margin:0 0 6px;font-size:18px}.rev figcaption{font-size:14px;color:var(--text-muted-dark)}
+  .benefits-card{background:var(--bg-stone);border:0}.benefits-card h2{font-size:22px;line-height:1.25;margin:0 0 18px;text-wrap:balance}.benefits-card h3{text-align:left;font-size:16px;margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--rule-light)}.benefits-card p{margin:0;font-size:15px}
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yxlj5hhdkk");
+</script>
+<!-- Meta click-id capture. Posts fbclid to /api/fb-click so a sale can be matched
+     back to the ad on more than hashed email alone. See shared/fb-click.js. -->
+<script src="/shared/fb-click.js" defer></script>
+<!-- SignalSend: links the sign-up or sale to the visit that brought it. See shared/signalsend.js. -->
+<script src="/shared/signalsend.js" defer></script>
+</head>
+<body>
+
+<!-- CONTACT BAR -->
+<div class="logo-bar"><div class="wrap"><img src="isspf-logo.png" alt="ISSPF" width="230" height="71" /></div></div>
+<div class="contact-bar">Got a question before you enrol? Email <a href="mailto:contact@isspf.com">contact@isspf.com</a></div>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+
+      <img class="course-pic phone" src="course.jpg" alt="Certificate in Modern Soccer Coaching" width="1366" height="768" /><div class="form-card"><div class="form-body">
+<h1>You're almost finished</h1><p class="lead">Fill in your details below. Once you've paid, we'll email your login details to you within the next few minutes, so you can start Module 1 straight away and build your next session around what went wrong in your last match.</p>
+<div class="pbox"><p class="cn">Certificate in Modern Soccer Coaching</p>
+<p class="cp">Course price: <span class="priceDiscount"></span> <span class="price-anchor" id="line-anchor" style="display:none"><span class="priceFull"></span></span></p>
+<div class="price-saving" id="line-savings">You save <span class="priceSavings"></span> with code <span class="savingsCode"></span></div>
+<p class="once" id="once-usd" hidden>You pay once, in US dollars.</p></div>
+<h2>Your details</h2>
+<div class="field-row"><input type="text" class="field" id="first-name" placeholder="First name" aria-label="First name" autocomplete="given-name" required /><input type="text" class="field" id="last-name" placeholder="Last name" aria-label="Last name" autocomplete="family-name" required /></div>
+<input type="email" class="field field-full" id="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required style="margin-bottom:6px" /><p class="hint">Please check your email address, because that's where we'll send your login details.</p>
+<h2>How would you like to pay?</h2>
+<div class="pay-method"><label><input type="radio" name="paymethod" value="card" checked /> Card</label><label><input type="radio" name="paymethod" value="paypal" /> PayPal</label></div>
+<p class="hint">If PayPal Pay Later is available to you, you can use it to spread the cost.</p>
+<div id="card-pane"><div id="card-element" class="stripe-field"></div><div class="stripe-error" id="card-error"></div>
+<p class="hint" id="save-note" hidden>We'll save your card with Stripe, so you can add another course without typing it in again. We'll only charge it again if you say yes.</p>
+</div>
+<label class="bump" for="bump-workbook"><span class="bump-row"><input type="checkbox" id="bump-workbook" /><span class="bump-title">Add the printed book: The Ultimate Soccer Coaching Manual, <span class="workbookPrice"></span>, shipping included</span></span>
+<span class="bump-body"><img src="manual.png" alt="The Ultimate Soccer Coaching Manual, the printed workbook for the Certificate in Modern Soccer Coaching" /><span class="bump-desc"><strong>The workbook for this course, with 30 example drills to use in the sessions you build.</strong><span>Decide what tonight's session is for, then pick a drill to go with it. Each one has a diagram, how to set it up and what to coach, so you can take the book out to the pitch with you. There's room for your own notes too.</span><span data-pay="card">We'll print it and post it to the address you give us on this page. It can take up to 21 days to arrive.</span><span data-pay="paypal" hidden>We'll print it and post it to the address you choose in PayPal. PayPal will show you the one on your account, and you can change it there before you approve the payment. The book can take up to 21 days to arrive.</span><small>Your copy is printed for you when you order, so we can't refund the book. The 30-day money-back guarantee covers the course.</small></span></span></label>
+<!-- POSTING ADDRESS: only for card buyers who tick the printed book. PayPal passes its own. -->
+<div class="with-book"><h2>Where should we post your book?</h2><p id="addr-msg" role="alert" hidden></p>
+<input type="text" class="field field-full" id="addr-line1" placeholder="Address" aria-label="Address" autocomplete="address-line1" />
+<div class="field-row"><input type="text" class="field" id="addr-city" placeholder="Town or city" aria-label="Town or city" autocomplete="address-level2" /><input type="text" class="field" id="addr-postcode" placeholder="Postcode / ZIP" aria-label="Postcode / ZIP" autocomplete="postal-code" /></div>
+<select class="field field-full" id="addr-country" autocomplete="country" aria-label="Country"></select></div>
+<p class="total">Total to pay today: <span class="totalPrice"></span></p>
+<p id="msg" role="alert" hidden></p>
+<button class="pay-button" id="pay-btn" disabled>Getting the payment form ready…</button>
+<div id="paypal-container"><p id="pp-line">To enrol for <span class="totalPrice"></span>, click the PayPal button and approve the payment. Then we'll email your login details to you within the next few minutes.</p><p class="hint" id="pp-nobook">PayPal will show you a delivery address. We only need it for our tax records. The course is online, so there's nothing to post.</p><div id="paypal-buttons"></div><div id="paypal-status" role="status"></div></div>
+<div class="guar"><p><strong>You've got a 30-day money-back guarantee, so try it with your team.</strong> If the course isn't right for you, contact us within 30 days of paying and we'll refund the full price of the course.</p></div><p class="hint c" data-pay="card">Card payments are handled securely by Stripe.</p>
+<figure class="rev"><blockquote><em>"ISSPF have never disappointed with the quality of their courses."</em></blockquote><figcaption>Philip, Malta, in a Trustpilot review of another ISSPF course, Certificate in Physical Training and Soccer Methodology</figcaption></figure>
+</div></div>
+<div class="right-col"><img class="course-pic desk" src="course.jpg" alt="Certificate in Modern Soccer Coaching" width="1366" height="768" /><div class="benefits-card"><h2>Here's what you'll use to fix what keeps going wrong in your matches</h2><h3>Six online modules, so you plan like the Pros</h3><p>Start with what cost you in your last match, then build the whole night around it, from the warm-up to the game at the end. So when it comes up again on match day, your players can deal with it themselves.</p><h3>Drills and practices to use with your team</h3><p>They include five against three and four against four, with the reasons behind them. So when players are missing or a drill's too hard, you know what to change and can still run a good session.</p><h3>Go back to any module the night before training</h3><p>Watch it on any device, and it'll be fresh in your mind when your players turn up. The course is taught in English, with subtitles in English, Spanish, French, Dutch, German and Italian.</p><h3>An ISSPF Certificate of Achievement for your coaching CV</h3><p>It's yours when you've finished, and it's included in the price of the course.</p><h3>Taught by ISSPF</h3><p>Our partners include LA Galaxy, GNK Dinamo Zagreb and the football associations of Iceland and Slovenia.</p></div></div>
+</div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Anyone can show you the drill. We make sure you can explain it.</div><div>© <span id="year"></span> International Soccer Science &amp; Performance Federation</div>
+    <div style="margin-top: 8px;">
+      <a href="https://www.isspf.com/privacy/" target="_blank" rel="noopener">Privacy</a> ·
+      <a href="https://www.isspf.com/terms-and-condition/" target="_blank" rel="noopener">Terms</a> ·
+      <a href="https://www.isspf.com/contact/" target="_blank" rel="noopener">Contact</a>
+    </div>
+    </div>
+</footer>
+
+<script>
+  const W = {"pay": "Pay [price] and enrol", "payBook": "Pay [total] and enrol", "reload": "Refresh the page", "loadFail": "The payment form hasn't loaded, and you haven't been charged. Please refresh the page and try again.", "busy": "Taking your payment…", "contact": "Please enter your first name and email address, so we know where to send your login details.", "address": "Please enter your address, town or city, and country, so we know where to post your book.", "postcode": "Please add your postcode or ZIP code, so we've got your full address. If your address doesn't have one, click the button again to pay.", "start": "We couldn't start your payment, and you haven't been charged. Please try again. If it happens again, email contact@isspf.com and we'll help you.", "declined": "You haven't been charged. Check your card details, try another card, or choose PayPal.", "unsure": "We can't tell yet whether that payment went through. Before you try again, check your email for a receipt. If you can't find one, email contact@isspf.com and we'll check for you.", "noPP": "PayPal hasn't loaded, and you haven't been charged. You can pay by card, or refresh the page to try PayPal again.", "closed": "You haven't been charged. You can click the PayPal button again, or pay by card."};
+  const say = m => { const e = document.getElementById('msg'); e.textContent = m || ''; e.hidden = !m; };
+  const askAddr = (m, id) => { const e = document.getElementById('addr-msg'); e.textContent = m; e.hidden = false; e.parentNode.scrollIntoView({ block: 'center' }); document.getElementById(id).focus({ preventScroll: true }); };
+  const clearAddr = () => { document.getElementById('addr-msg').hidden = true; };
+  const payLabel = () => bumpChecked ? W.payBook.replace('[total]', fmt(getCurrentTotal())) : W.pay.replace('[price]', fmt(getCurrentTotal()));
+  let formReady = false;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* PRICING TABLE — geoip-localised */
+  const PRICING = {
+    GBP: { currency: 'gbp', symbol: '£',   price: 99,  workbook: 39.99, locale: 'en-GB' },
+    USD: { currency: 'usd', symbol: '$',   price: 129,  workbook: 49.99, locale: 'en-US' },
+    EUR: { currency: 'eur', symbol: '€',   price: 119,  workbook: 44.99, locale: 'en-IE' },
+    AUD: { currency: 'aud', symbol: 'AU$', price: 189,  workbook: 74.99, locale: 'en-AU' },
+    CAD: { currency: 'cad', symbol: 'CA$', price: 189,  workbook: 74.99, locale: 'en-CA' },
+    MYR: { currency: 'myr', symbol: 'RM',  price: 539, workbook: 199,   locale: 'ms-MY' },
+    ZAR: { currency: 'zar', symbol: 'R',   price: 2149, workbook: 799,   locale: 'en-ZA' }
+  };
+  const COUNTRY_TO_CCY = {
+    GB:'GBP', IM:'GBP', JE:'GBP', GG:'GBP', US:'USD',
+    AU:'AUD', CA:'CAD', MY:'MYR', ZA:'ZAR',
+    AT:'EUR', BE:'EUR', CY:'EUR', DE:'EUR', DK:'EUR', EE:'EUR', FI:'EUR',
+    FR:'EUR', GR:'EUR', IS:'EUR', IE:'EUR', IT:'EUR', LV:'EUR', LT:'EUR',
+    LU:'EUR', PT:'EUR', SK:'EUR', SI:'EUR', NL:'EUR', NO:'EUR', ES:'EUR'
+  };
+  const DEFAULT_CCY = 'USD';
+
+  const PRODUCT = {
+    course_id: 'modern-soccer-coaching',
+    course_name: 'Certificate in Modern Soccer Coaching'
+  };
+
+  // POST-PAYMENT REDIRECT — WordPress registration page that completes WLM/LearnDash signup
+  // The old WordPress registration page went with the ISSPF cutover; the LMS
+  // now enrols the buyer server-side and emails them, so finish on our thank-you page.
+  const POST_PAYMENT_URL = '/smm/thank-you/';
+
+  /* After payment: the add-on page if there's an offer for this buyer, otherwise the
+     thank-you page. The order is kept in this tab only, never in the address bar. */
+  function nextPage(order) {
+    if (!order) return POST_PAYMENT_URL;
+    try { sessionStorage.setItem('isspf_paid_order', JSON.stringify(order)); return '/smm/add-game-model/'; }
+    catch (e) { return POST_PAYMENT_URL; }
+  }
+
+  let activeCcy = DEFAULT_CCY;
+  let activePricing = PRICING[DEFAULT_CCY];
+  let bumpChecked = false;
+  let appliedCoupon = null;
+  let couponPercent = 0;
+  let stripe = null;
+  let cardElement = null;
+  let stripePublishableKey = null;
+
+  function fmt(n) {
+    // Show 0 decimals for whole numbers (£99) and up to 2 decimals for prices ending in .99 etc (£39.99)
+    const isWhole = Math.abs(n - Math.round(n)) < 0.005;
+    return activePricing.symbol + n.toLocaleString(activePricing.locale, isWhole ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function getCurrentTotal() {
+    const afterCoupon = couponPercent > 0 ? Math.round(activePricing.price * (100 - couponPercent)) / 100 : activePricing.price;
+    return bumpChecked ? afterCoupon + activePricing.workbook : afterCoupon;
+  }
+  function recompute() {
+    const basePrice = activePricing.price;
+    const afterCoupon = couponPercent > 0 ? Math.round(basePrice * (100 - couponPercent)) / 100 : basePrice;
+    const couponActive = couponPercent > 0;
+    document.querySelectorAll('.priceFull').forEach(el => el.textContent = fmt(basePrice));
+    document.querySelectorAll('.priceDiscount').forEach(el => el.textContent = fmt(afterCoupon));
+    document.querySelectorAll('.priceSavings').forEach(el => el.textContent = fmt(basePrice - afterCoupon));
+    document.querySelectorAll('.workbookPrice').forEach(el => el.textContent = fmt(activePricing.workbook));
+    document.getElementById('line-anchor').style.display = couponActive ? 'inline-block' : 'none';
+    document.getElementById('line-savings').classList.toggle('shown', couponActive);
+    document.querySelectorAll('.savingsCode').forEach(el => el.textContent = appliedCoupon || '');
+    document.querySelectorAll('.totalPrice').forEach(el => el.textContent = fmt(getCurrentTotal()));
+    document.getElementById('pp-nobook').hidden = bumpChecked;
+    if (formReady) document.getElementById('pay-btn').textContent = payLabel();
+  }
+
+  /* BILLING ADDRESS: country list (names in the buyer's browser language) */
+  const ADDR_COUNTRIES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+  (function fillCountries() {
+    const sel = document.getElementById('addr-country');
+    let names = null;
+    try { names = new Intl.DisplayNames([navigator.language || 'en', 'en'], { type: 'region' }); } catch (e) {}
+    const rows = ADDR_COUNTRIES.map(c => [c, (names && names.of(c)) || c])
+      .sort((a, b) => a[1].localeCompare(b[1]));
+    sel.innerHTML = '<option value="">Country</option>' +
+      rows.map(r => '<option value="' + r[0] + '">' + r[1].replace(/</g, '') + '</option>').join('');
+  })();
+  function setAddressCountry(code) {
+    const sel = document.getElementById('addr-country');
+    if (code && !sel.value && ADDR_COUNTRIES.indexOf(code) !== -1) sel.value = code;
+  }
+
+  /* GEOIP */
+  function setCurrencyFromGeoIP() {
+    if (typeof geoip2 === 'undefined') { boot(); return; }
+    geoip2.country(
+      function (loc) {
+        const code = (loc && loc.country && loc.country.iso_code) || '';
+        setAddressCountry(code);
+        activeCcy = COUNTRY_TO_CCY[code] || DEFAULT_CCY;
+        activePricing = PRICING[activeCcy] || PRICING[DEFAULT_CCY];
+        if (code && code !== 'US' && activeCcy === 'USD') { document.getElementById('once-usd').hidden = false; }
+        boot();
+      },
+      function () { boot(); }
+    );
+  }
+  function boot() {
+    recompute();
+    initStripe();
+    initPayPal();
+  }
+
+  /* PAYPAL */
+  let paypalLoaded = false;
+  let paypalLoadingCurrency = null;
+  async function initPayPal() {
+    try {
+      const r = await fetch('/api/paypal-config');
+      const cfg = await r.json();
+      if (!cfg.ok || !cfg.client_id) {
+        document.getElementById('paypal-status').textContent = W.noPP;
+        return;
+      }
+      // Load the PayPal SDK with the geoip-determined currency
+      loadPayPalSDK(cfg.client_id, activePricing.currency.toUpperCase());
+    } catch (e) {
+      console.error('PayPal config fetch failed:', e);
+      document.getElementById('paypal-status').textContent = W.noPP;
+    }
+  }
+  function loadPayPalSDK(clientId, currency) {
+    if (paypalLoaded && paypalLoadingCurrency === currency) { renderPayPalButtons(); return; }
+    // Remove any previously-loaded SDK
+    const existing = document.getElementById('paypal-sdk');
+    if (existing) existing.remove();
+    if (window.paypal) { delete window.paypal; }
+    const s = document.createElement('script');
+    s.id = 'paypal-sdk';
+    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency)}&intent=capture&components=buttons&enable-funding=paylater`;
+    s.onload = () => { paypalLoaded = true; paypalLoadingCurrency = currency; renderPayPalButtons(); };
+    s.onerror = () => { document.getElementById('paypal-status').textContent = W.noPP; };
+    document.head.appendChild(s);
+  }
+  function renderPayPalButtons() {
+    const container = document.getElementById('paypal-buttons');
+    container.innerHTML = '';
+    if (!window.paypal || !window.paypal.Buttons) { document.getElementById('paypal-status').textContent = W.noPP; return; }
+    let step = 'start';
+    window.paypal.Buttons({
+      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal', height: 45 },
+      createOrder: async (data, actions) => {
+        step = 'start'; say(''); document.getElementById('paypal-status').textContent = '';
+        const email = document.getElementById('email').value.trim();
+        const firstName = document.getElementById('first-name').value.trim();
+        const lastName = document.getElementById('last-name').value.trim();
+        if (!email || !firstName) {
+          step = 'contact'; say(W.contact);
+          throw new Error('missing-contact');
+        }
+        /* Join this buyer's email to their stored Meta click id. PayPal submits no form, so
+           the submit listener in shared/fb-click.js never fires on this path — Urban Sketch
+           lost every PayPal buyer's click id to exactly that. No-op when fb-click.js is
+           absent or when this visitor did not arrive from an ad. */
+        try { if (typeof window.vlJoinClick === 'function') window.vlJoinClick(email); } catch (e) {}
+        const r = await fetch('/api/paypal-create-order', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            course_id: PRODUCT.course_id, currency: activeCcy, bump: bumpChecked, coupon: appliedCoupon,
+            email, first_name: firstName, last_name: lastName
+          })
+        });
+        const d = await r.json();
+        if (!d.ok || !d.order_id) {
+                    throw new Error(d.error || 'paypal-create-failed');
+        }
+        metaCapi('AddPaymentInfo', { content_name: PRODUCT.course_name, content_ids: [PRODUCT.course_id], content_type: 'product', value: getCurrentTotal(), currency: activeCcy });
+        return d.order_id;
+      },
+      onApprove: async (data, actions) => {
+        step = 'approved'; document.getElementById('paypal-status').textContent = W.busy;
+        const r = await fetch('/api/paypal-capture-order', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order_id: data.orderID })
+        });
+        const d = await r.json();
+        if (d.ok) {
+          window.location.href = nextPage(d.offer_next && { paypal_order: d.order_id });
+        } else {
+          document.getElementById('paypal-status').textContent = W.unsure;
+        }
+      },
+      onError: (err) => {
+        console.error('PayPal error:', err);
+        document.getElementById('paypal-status').textContent = step === 'approved' ? W.unsure : step === 'contact' ? '' : W.start;
+      },
+      onCancel: () => {
+        document.getElementById('paypal-status').textContent = W.closed;
+      }
+    }).render('#paypal-buttons');
+  }
+
+  /* STRIPE ELEMENTS */
+  async function initStripe() {
+    try {
+      const r = await fetch('/api/stripe-config');
+      const cfg = await r.json();
+      if (!cfg.ok || !cfg.publishable_key) throw new Error(cfg.error || 'no-key');
+      document.getElementById('save-note').hidden = !cfg.saves_card;
+      stripePublishableKey = cfg.publishable_key;
+      stripe = Stripe(stripePublishableKey);
+      const elements = stripe.elements();
+      cardElement = elements.create('card', {
+        hidePostalCode: true,
+        style: {
+          base: { fontSize: '15px', color: '#111111', fontFamily: 'Inter, sans-serif', '::placeholder': { color: '#9a9a9a' } },
+          invalid: { color: '#ED1C24' }
+        }
+      });
+      cardElement.mount('#card-element');
+      cardElement.on('focus', () => document.getElementById('card-element').classList.add('focused'));
+      cardElement.on('blur', () => document.getElementById('card-element').classList.remove('focused'));
+      cardElement.on('change', (e) => {
+        const err = document.getElementById('card-error');
+        if (e.error) { err.textContent = e.error.message; err.classList.add('shown'); }
+        else { err.classList.remove('shown'); }
+      });
+      document.getElementById('pay-btn').disabled = false;
+      formReady = true; document.getElementById('pay-btn').textContent = payLabel();
+    } catch (err) {
+      console.error('Stripe init failed:', err);
+      const b = document.getElementById('pay-btn'); b.textContent = W.reload; b.disabled = false; if (!b.style.display || b.style.display !== 'none') say(W.loadFail);
+    }
+  }
+
+  /* PAYMENT METHOD TOGGLE */
+  document.querySelectorAll('input[name="paymethod"]').forEach(r => {
+    r.addEventListener('change', (e) => {
+      const isCard = e.target.value === 'card';
+      document.getElementById('card-pane').style.display = isCard ? 'block' : 'none';
+      document.getElementById('paypal-container').classList.toggle('shown', !isCard);
+      document.body.classList.toggle('by-paypal', !isCard);
+      // Hide the main Pay button when PayPal is selected — PayPal has its own buttons
+      document.getElementById('pay-btn').style.display = isCard ? 'block' : 'none';
+      document.querySelectorAll('[data-pay]').forEach(x => x.hidden = x.dataset.pay !== e.target.value);
+      clearAddr(); say(isCard && document.getElementById('pay-btn').textContent === W.reload ? W.loadFail : '');
+    });
+  });
+
+  /* PAY */
+  document.getElementById('pay-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('pay-btn');
+    if (btn.textContent === W.reload) { location.reload(); return; }
+    say(''); clearAddr(); document.getElementById('card-error').classList.remove('shown');
+    const email = document.getElementById('email').value.trim();
+    const firstName = document.getElementById('first-name').value.trim();
+    const lastName = document.getElementById('last-name').value.trim();
+    if (!email || !firstName) { say(W.contact); return; }
+    const address = bumpChecked ? {
+      line1: document.getElementById('addr-line1').value.trim(),
+      city: document.getElementById('addr-city').value.trim(),
+      postal_code: document.getElementById('addr-postcode').value.trim(),
+      country: document.getElementById('addr-country').value
+    } : null;
+    if (address && (!address.line1 || !address.city || !address.country)) {
+      askAddr(W.address, !address.line1 ? 'addr-line1' : !address.city ? 'addr-city' : 'addr-country');
+      return;
+    }
+    // Some addresses have no postcode, so ask once, then let the payment through.
+    if (address && !address.postal_code && !window.postcodeAsked) { window.postcodeAsked = true; askAddr(W.postcode, 'addr-postcode'); return; }
+    if (!stripe || !cardElement) { say(W.loadFail); return; }
+
+    /* Join this buyer's email to their stored Meta click id. The card path is a click
+       handler driving Stripe Elements and submits no form, so the submit listener in
+       shared/fb-click.js never fires here either. Fired before the payment, not after, so
+       the join still happens if the card is declined and retried. */
+    try { if (typeof window.vlJoinClick === 'function') window.vlJoinClick(email); } catch (e) {}
+
+    let started = false;  // true once the card may have been charged
+    btn.disabled = true;
+    btn.textContent = W.busy;
+
+    metaCapi('AddPaymentInfo', { content_name: PRODUCT.course_name, content_ids: [PRODUCT.course_id], content_type: 'product', value: getCurrentTotal(), currency: activeCcy });
+
+    try {
+      // SignalSend's ID for this order, so the sale can be linked to its ad. Null when there isn't one.
+      const sfCheckout = typeof window.vlCheckoutId === 'function' ? await window.vlCheckoutId() : null;
+
+      // 1) Create PaymentIntent server-side
+      const r = await fetch('/api/create-payment-intent', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          course_id: PRODUCT.course_id, currency: activeCcy, bump: bumpChecked, coupon: appliedCoupon,
+          email, first_name: firstName, last_name: lastName,
+          affwp_affiliate_id: getCookie('affwp_affiliate_id') || null,
+          affwp_visit_id: getCookie('affwp_visit_id') || null,
+          fbp: getCookie('_fbp') || null, fbc: getCookie('_fbc') || null,
+          sf_checkout: sfCheckout
+        })
+      });
+      const data = await r.json();
+      if (!data.ok || !data.client_secret) {
+        btn.disabled = false;
+        btn.textContent = payLabel();
+        say(W.start);
+        return;
+      }
+
+      // 2) Confirm card payment client-side
+      started = true;
+      const result = await stripe.confirmCardPayment(data.client_secret, {
+        payment_method: {
+          card: cardElement,
+          billing_details: { name: (firstName + ' ' + lastName).trim(), email: email }
+        },
+        // Where to post the book. Not the card's own address, so the bank never compares the two.
+        ...(address && { shipping: { name: (firstName + ' ' + lastName).trim(), address } })
+      });
+
+      if (result.error) {
+        btn.disabled = false;
+        btn.textContent = payLabel();
+        const err = document.getElementById('card-error');
+        err.textContent = (result.error.message || '') + ' ' + W.declined;
+        err.classList.add('shown'); err.scrollIntoView({ block: 'center' });
+        return;
+      }
+
+      // 3) Success — redirect to WP registration page that completes WLM/LearnDash signup
+      if (result.paymentIntent && result.paymentIntent.status === 'succeeded') {
+        window.location.href = nextPage(data.offer_next && { payment_intent: data.payment_intent_id, client_secret: data.client_secret });
+      } else {
+        btn.disabled = false;
+        btn.textContent = payLabel();
+        say(W.unsure);
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = payLabel();
+      say(started ? W.unsure : W.start);
+    }
+  });
+
+  function getCookie(name) {
+    const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  /* BOOT */
+  setCurrencyFromGeoIP();
+  /* BUMP */
+  document.getElementById('bump-workbook').addEventListener('change', (e) => {
+    bumpChecked = e.target.checked;
+    document.body.classList.toggle('has-book', bumpChecked); clearAddr();
+    recompute();
+  });
+
+</script>
+
+</body>
+</html>

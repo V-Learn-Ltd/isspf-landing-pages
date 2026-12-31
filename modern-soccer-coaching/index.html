@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>How to Design Soccer Sessions That Fix Problems in Your Matches | ISSPF</title>
+<meta name="description" content="Plan your next training session the way professional coaches do, and fix the problem that&#x27;s costing you in matches. An online course from ISSPF." />
+<!-- Meta Pixel + CAPI Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '856256648998431');
+
+// metaCapi: fire the pixel event AND mirror it to /api/meta-capi server-side.
+// A shared event_id lets Meta dedupe browser+server so neither double-counts.
+window.metaCapi = function (eventName, customData, userData) {
+  var eid = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : (Date.now() + '-' + Math.random().toString(36).slice(2));
+  try { fbq('track', eventName, customData || {}, { eventID: eid }); } catch (e) {}
+  try {
+    fetch('/api/meta-capi', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      keepalive: true,
+      body: JSON.stringify({
+        event_name: eventName,
+        event_id: eid,
+        event_source_url: location.href,
+        custom_data: customData || {},
+        user_data: userData || undefined
+      })
+    });
+  } catch (e) {}
+};
+
+metaCapi('PageView');
+metaCapi('ViewContent', {
+  content_name: 'Certificate in Modern Soccer Coaching',
+  content_category: 'Course',
+  content_ids: ['modern-soccer-coaching'],
+  content_type: 'product'
+});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=856256648998431&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel + CAPI Code -->
+
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --red: #ED1C24;
+    --red-deep: #c8161d;
+    --red-dark: #951217;
+    --ink: #0d0d0f;
+    --ink-2: #16161a;
+    --ink-3: #1f1f24;
+    --paper: #ffffff;
+    --stone: #f5f5f3;
+    --stone-2: #ececea;
+    --text: #141416;
+    --muted: #5f6066;
+    --muted-light: #b3b4ba;
+    --line: rgba(13, 13, 15, 0.09);
+    --line-strong: rgba(13, 13, 15, 0.16);
+    --line-dark: rgba(255, 255, 255, 0.10);
+    --radius-s: 8px;
+    --radius: 14px;
+    --radius-l: 22px;
+    --shadow-s: 0 1px 2px rgba(13,13,15,.05), 0 2px 8px rgba(13,13,15,.04);
+    --shadow-m: 0 2px 4px rgba(13,13,15,.04), 0 12px 32px rgba(13,13,15,.08);
+    --shadow-l: 0 8px 16px rgba(13,13,15,.08), 0 32px 72px rgba(13,13,15,.18);
+    --sec-pad: clamp(64px, 9vw, 112px);
+    --gutter: 20px;
+    --check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><circle cx='11' cy='11' r='11' fill='%23ED1C24'/><path d='M6.5 11.5l3 3 6-6.5' stroke='white' stroke-width='2.3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400; color: var(--text); background: var(--paper);
+    line-height: 1.6; font-size: 16px;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; }
+  a { overflow-wrap: anywhere; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 var(--gutter); }
+  .wrap-wide { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+  @media (min-width: 768px) { :root { --gutter: 32px; } }
+
+  h2 {
+    font-family: 'Anton', 'Inter', sans-serif; font-weight: 400;
+    font-size: clamp(34px, 5.2vw, 60px); line-height: 1.02; letter-spacing: 0.004em;
+    text-transform: uppercase; margin: 0 0 clamp(28px, 4vw, 44px); color: var(--text);
+  }
+  h2::after {
+    content: ""; display: block; width: 56px; height: 4px; background: var(--red);
+    margin-top: 20px; border-radius: 2px;
+  }
+  section { scroll-margin-top: 84px; position: relative; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line);
+    padding: 12px 0; position: sticky; top: 0; z-index: 90;
+    -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px);
+  }
+  header .wrap-wide { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; flex-shrink: 0; min-height: 44px; }
+  .logo-img { height: 42px; width: auto; display: block; }
+  .logo-img.missing { display: none; }
+  .logo-text { display: none; font-weight: 900; font-size: 18px; letter-spacing: 0.04em; color: var(--text); }
+  .logo-img.missing + .logo-text { display: inline; }
+  .header-right { display: flex; align-items: center; gap: 22px; min-width: 0; }
+  .header-meta {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-align: right; line-height: 1.45; max-width: 380px;
+    padding-right: 22px; border-right: 1px solid var(--line-strong);
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .cta-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 44px; background: var(--red); color: #fff;
+    font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.12em;
+    text-transform: uppercase; border: none; padding: 18px 32px; border-radius: 999px;
+    cursor: pointer; text-decoration: none; text-align: center;
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 8px 20px rgba(237, 28, 36, 0.28);
+    transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .cta-button:hover { background: var(--red-deep); transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 12px 28px rgba(237, 28, 36, 0.36); }
+  .cta-button:active { transform: translateY(0); }
+  .cta-button:focus-visible, .tab-btn:focus-visible, summary:focus-visible, .exit-modal-close:focus-visible, .exit-modal-nothanks:focus-visible {
+    outline: 3px solid var(--red); outline-offset: 3px;
+  }
+  .cta-button.large { font-size: 16px; padding: 22px 40px; }
+  .header-cta { padding: 11px 24px; font-size: 13px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(237,28,36,.22); }
+
+  /* ---------- 1. HERO ---------- */
+  .hero {
+    background: var(--ink); color: #fff; overflow: hidden; isolation: isolate;
+    padding: clamp(210px, 58vw, 300px) 0 clamp(56px, 8vw, 96px);
+  }
+  .hero-image { position: absolute; z-index: -2; top: 0; left: -34%; width: 150%; pointer-events: none; }
+  .hero-image img {
+    display: block; width: 100%; height: auto; opacity: .85;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 56%);
+            mask-image: linear-gradient(to bottom, #000 30%, transparent 56%);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60% 50% at 85% 0%, rgba(237,28,36,.10), transparent 70%),
+      linear-gradient(180deg, rgba(13,13,15,.1) 0%, rgba(13,13,15,.25) 18%, var(--ink) 42%);
+  }
+  .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 1;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red) 40%, rgba(237,28,36,0) 100%);
+  }
+  @media (min-width: 900px) {
+    .hero { padding: clamp(88px, 9vw, 128px) 0 clamp(80px, 8vw, 112px); min-height: 640px; }
+    .hero-image { left: auto; right: -2vw; width: min(74vw, 1280px); }
+    .hero-image img {
+      opacity: .9;
+      -webkit-mask-image: linear-gradient(to bottom, #000 28%, transparent 62%), linear-gradient(to right, transparent 0%, #000 42%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to bottom, #000 28%, transparent 62%), linear-gradient(to right, transparent 0%, #000 42%);
+              mask-composite: intersect;
+    }
+    .hero::before {
+      background:
+        radial-gradient(45% 60% at 80% 10%, rgba(237,28,36,.08), transparent 70%),
+        linear-gradient(90deg, var(--ink) 0%, rgba(13,13,15,.9) 34%, rgba(13,13,15,.25) 60%, rgba(13,13,15,0) 100%);
+    }
+    .hero-inner { max-width: 760px; }
+  }
+  .eyebrow {
+    display: flex; align-items: flex-start; gap: 14px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #f1f1f3; margin: 0 0 26px; line-height: 1.6; max-width: 62ch;
+  }
+  .eyebrow::before {
+    content: ""; width: 32px; height: 3px; border-radius: 2px; background: var(--red);
+    flex-shrink: 0; margin-top: .72em;
+  }
+  .hammer {
+    font-family: 'Anton', 'Inter', sans-serif; font-weight: 400;
+    font-size: clamp(40px, 6vw, 76px); line-height: 1.0; letter-spacing: 0.004em;
+    text-transform: uppercase; color: #fff; margin: 0 0 26px; max-width: 19ch;
+    text-wrap: balance;
+  }
+  .subhead {
+    font-size: clamp(18px, 2vw, 21px); line-height: 1.6; color: #d4d5da;
+    max-width: 58ch; margin: 0 0 34px; font-weight: 400;
+  }
+  .badges { list-style: none; padding: 0; margin: 0 0 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .badges li {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    padding: 10px 18px 10px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+    font-size: 14px; font-weight: 600; line-height: 1.35; color: #fff;
+  }
+  .badges li::before, .enables li::before, .included-list li::before {
+    content: ""; flex-shrink: 0; width: 22px; height: 22px;
+    background-image: var(--check); background-size: contain; background-repeat: no-repeat;
+  }
+  .faculty-line {
+    position: relative; font-size: 15px; line-height: 1.6; color: #e6e6ea; max-width: 62ch;
+    margin: 0; padding: 18px 20px 18px 66px; border-radius: var(--radius);
+    background: linear-gradient(90deg, rgba(237,28,36,.16), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.10); border-left: 3px solid var(--red);
+  }
+  .faculty-line::before {
+    content: ""; position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ED1C24' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3 2 8l10 5 10-5-10-5Z'/><path d='M6 10.2V15c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8'/><path d='M22 8v6'/></svg>") center/contain no-repeat;
+  }
+
+  /* ---------- 2. QUICK FACTS ---------- */
+  .facts { background: var(--stone); padding: 0 0 clamp(48px, 6vw, 72px); }
+  .facts-grid {
+    list-style: none; padding: 0; margin: 0; position: relative; top: -28px; margin-bottom: -28px;
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-l);
+    overflow: hidden; box-shadow: var(--shadow-m);
+  }
+  @media (min-width: 600px) { .facts-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .facts-grid { grid-template-columns: repeat(3, 1fr); } }
+  .facts-grid li {
+    background: var(--paper); padding: 22px 22px; font-size: 15px; line-height: 1.5; color: var(--muted);
+    display: flex; align-items: flex-start; gap: 16px; transition: background .2s ease;
+  }
+  .facts-grid li:hover { background: #fcfcfb; }
+  .fact-ico {
+    flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, rgba(237,28,36,.12), rgba(237,28,36,.04)); color: var(--red);
+    border: 1px solid rgba(237,28,36,.16);
+  }
+  .facts-grid li strong {
+    display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--text); margin: 2px 0 5px;
+  }
+
+  /* ---------- 2b. WHY DO I NEED THIS? ---------- */
+  .why-sec { padding: var(--sec-pad) 0; background: var(--paper); }
+  .why-sec .wrap { max-width: 1200px; }
+  .why-head { max-width: 760px; }
+  .why-intro { font-size: clamp(18px, 2vw, 21px); line-height: 1.65; margin: 0 0 clamp(36px, 5vw, 52px); max-width: 60ch; color: #2a2a2e; }
+  .why-list { list-style: none; padding: 0; margin: 0 0 clamp(36px, 5vw, 52px); display: grid; gap: 16px; grid-template-columns: 1fr; counter-reset: why; }
+  @media (min-width: 700px) { .why-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1020px) {
+    .why-list { grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .why-list li { grid-column: span 2; }
+    .why-list li:nth-child(n+4) { grid-column: span 3; }
+  }
+  @media (min-width: 700px) and (max-width: 1019px) { .why-list li:last-child { grid-column: 1 / -1; } }
+  .why-list li {
+    counter-increment: why; position: relative;
+    padding: 26px 26px 28px; font-size: 16px; line-height: 1.6; color: #3a3a40;
+    background: var(--stone); border: 1px solid var(--line); border-radius: var(--radius);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .why-list li:hover { transform: translateY(-3px); box-shadow: var(--shadow-m); border-color: rgba(237,28,36,.25); background: var(--paper); }
+  .why-list li::before {
+    content: counter(why, decimal-leading-zero);
+    display: block; font-family: 'Anton', sans-serif; font-size: 40px; line-height: 1; color: var(--red);
+    margin: 0 0 18px; letter-spacing: .02em;
+  }
+  .why-list li strong { display: block; font-size: 18px; font-weight: 800; line-height: 1.35; color: var(--text); margin-bottom: 8px; letter-spacing: -.005em; }
+  .why-close {
+    position: relative; margin: 0; max-width: none;
+    font-size: clamp(19px, 2.3vw, 26px); line-height: 1.5; font-weight: 700; color: #fff;
+    background: var(--ink); border-radius: var(--radius-l); overflow: hidden;
+    padding: clamp(28px, 4vw, 48px) clamp(24px, 5vw, 64px) clamp(28px, 4vw, 48px) clamp(28px, 5vw, 72px);
+    box-shadow: var(--shadow-l);
+  }
+  .why-close::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--red); }
+  .why-close::after {
+    content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(237,28,36,.35), transparent 70%); pointer-events: none;
+  }
+
+  /* ---------- 3. ENABLES ---------- */
+  .enables-sec { padding: var(--sec-pad) 0; background: var(--ink); color: #fff; overflow: hidden; }
+  .enables-sec::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(40% 50% at 100% 0%, rgba(237,28,36,.16), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 120px);
+  }
+  .enables-sec .wrap-wide { position: relative; }
+  .enables-sec h2 { color: #fff; }
+  .enables { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 800px) { .enables { grid-template-columns: 1fr 1fr; gap: 14px 18px; } }
+  .enables li {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px 22px; font-size: 16.5px; line-height: 1.55; color: #ececef; font-weight: 500;
+    background: rgba(255,255,255,.04); border: 1px solid var(--line-dark); border-radius: var(--radius);
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .enables li:hover { background: rgba(255,255,255,.07); border-color: rgba(237,28,36,.4); }
+  .enables li::before { margin-top: 1px; }
+
+  /* ---------- 4/5. DETAILS TABS + SHORT FAQ ---------- */
+  .details { background: var(--stone); padding: var(--sec-pad) 0; }
+  .tablist {
+    display: none; gap: 4px; margin: 0 0 16px; padding: 5px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-s);
+  }
+  .js-tabs .tablist { display: grid; grid-template-columns: repeat(2, 1fr); border-radius: 18px; }
+  @media (min-width: 640px) { .js-tabs .tablist { display: inline-grid; grid-template-columns: repeat(4, auto); border-radius: 999px; } }
+  .tab-btn {
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); background: transparent; min-height: 44px;
+    border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--stone); }
+  .tab-btn[aria-selected="true"] { color: #fff; background: var(--ink); box-shadow: 0 4px 12px rgba(13,13,15,.18); }
+  .tab-btn[aria-selected="true"]::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; transform: translateY(-1px); }
+  .tab-panel {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l);
+    padding: clamp(24px, 4vw, 44px); margin: 0 0 16px; box-shadow: var(--shadow-m);
+  }
+  .js-tabs .tab-panel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .js-tabs .tab-panel:not([hidden]) { animation: panelIn .35s ease both; } }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .panel-heading {
+    font-family: 'Anton', sans-serif; font-weight: 400; font-size: 24px; text-transform: uppercase;
+    letter-spacing: 0.01em; color: var(--red); margin: 0 0 18px;
+  }
+  .js-tabs .panel-heading { display: none; }
+  .tab-panel p { font-size: 17px; line-height: 1.7; margin: 0 0 18px; max-width: 68ch; color: #2a2a2e; }
+  .tab-panel ul { margin: 0 0 18px; padding: 0; list-style: none; max-width: 68ch; }
+  .tab-panel li {
+    position: relative; font-size: 17px; line-height: 1.65; margin: 0 0 14px; padding-left: 26px; color: #2a2a2e;
+  }
+  .tab-panel li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 9px; height: 9px; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
+  .tab-panel li strong { color: var(--text); }
+  .tab-panel a, .accred-sec a, .faq-body a, .guarantee a, footer a.inline { color: var(--red); font-weight: 600; text-underline-offset: 3px; }
+  .brand-line {
+    font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(24px, 3.4vw, 34px) !important;
+    line-height: 1.12 !important; text-transform: uppercase; color: var(--red) !important;
+    border-top: 1px solid var(--line); padding-top: 24px; margin: 30px 0 4px !important; max-width: none !important;
+  }
+  .short-faq { margin-top: clamp(32px, 5vw, 48px); }
+
+  /* FAQ accordion (both FAQs) */
+  .faq-list { display: grid; gap: 10px; }
+  .faq-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  .faq-item:hover { border-color: var(--line-strong); }
+  .faq-item[open] { box-shadow: var(--shadow-m); border-color: rgba(237,28,36,.28); }
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 20px 22px; min-height: 44px; font-weight: 700; font-size: 17px; line-height: 1.4;
+    color: var(--text); display: grid; grid-template-columns: 1fr 32px; gap: 16px; align-items: center; border-radius: var(--radius);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: ""; width: 32px; height: 32px; border-radius: 50%; background-color: var(--stone);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 1v12M1 7h12' stroke='%23ED1C24' stroke-width='2' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat; background-position: center; transition: transform .25s ease, background-color .2s ease;
+  }
+  .faq-item[open] summary::after {
+    transform: rotate(45deg); background-color: var(--red);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 1v12M1 7h12' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>");
+  }
+  .faq-item summary:hover { color: var(--red); }
+  .faq-body { padding: 0 22px 22px; font-size: 16px; line-height: 1.7; color: #3a3a40; }
+  .faq-body p { margin: 0; max-width: 68ch; }
+  .faq-body p + p { margin-top: 12px; }
+
+  /* ---------- 7. MODULES ---------- */
+  .modules { background: var(--paper); padding: var(--sec-pad) 0; }
+  .modules .wrap { max-width: 1000px; }
+  .modules .intro {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 17px; line-height: 1.55; color: var(--muted); font-weight: 500; margin: 0 0 clamp(32px, 5vw, 52px);
+  }
+  .mod-list { position: relative; counter-reset: mod; display: grid; gap: 16px; }
+  .module {
+    counter-increment: mod; position: relative;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l);
+    padding: 24px 22px 22px; display: flex; flex-direction: column;
+    box-shadow: var(--shadow-s); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .module:hover { transform: translateY(-2px); box-shadow: var(--shadow-m); border-color: rgba(237,28,36,.25); }
+  .module::before {
+    content: counter(mod, decimal-leading-zero);
+    font-family: 'Anton', sans-serif; font-size: 44px; line-height: 1; color: var(--red); letter-spacing: .01em;
+    margin: 0 0 14px;
+  }
+  .mod-title { order: 1; font-size: clamp(19px, 2.2vw, 22px); font-weight: 800; line-height: 1.3; margin: 0 0 12px; color: var(--text); letter-spacing: -.01em; }
+  .mod-num {
+    display: block; color: var(--red); font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 8px;
+  }
+  .mod-desc { order: 2; font-size: 16px; line-height: 1.65; margin: 0 0 20px; color: #3a3a40; max-width: 68ch; }
+  .mod-coach {
+    order: 3; display: flex; align-items: center; gap: 14px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .mod-coach img, .mod-coach:not(:has(img))::before {
+    width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    background: var(--stone); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px rgba(237,28,36,.85);
+  }
+  .mod-coach:not(:has(img))::before {
+    content: "";
+    background: var(--stone-2) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239a9ba1'><circle cx='12' cy='9' r='4'/><path d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/></svg>") center 60%/60% no-repeat;
+  }
+  .mod-coach .who { min-width: 0; }
+  .mod-coach .name { display: block; font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: 0; }
+  .mod-coach .role { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+  .modules .gloss { font-size: 14px; color: var(--muted); margin: 28px 0 0; font-style: italic; padding-left: 16px; border-left: 2px solid var(--line-strong); }
+
+  @media (min-width: 760px) {
+    .mod-list::before {
+      content: ""; position: absolute; z-index: 0; left: 47px; top: 28px; bottom: 28px; width: 2px;
+      background: linear-gradient(to bottom, var(--red), rgba(237,28,36,.15));
+    }
+    .module {
+      display: grid; grid-template-columns: 96px 1fr; column-gap: 28px;
+      padding: 30px 34px 28px 0; background: transparent; border-color: transparent; box-shadow: none;
+    }
+    .module:hover { transform: none; box-shadow: none; border-color: transparent; }
+    .module::before {
+      grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: center;
+      width: 96px; height: 96px; margin: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 42px; background: var(--paper); border-radius: 50%; position: relative; z-index: 1;
+      box-shadow: 0 0 0 1px var(--line), 0 0 0 8px var(--paper);
+      transition: background .25s ease, color .25s ease;
+    }
+    .module:hover::before { background: var(--red); color: #fff; }
+    .mod-title, .mod-desc, .mod-coach { grid-column: 2; }
+    .mod-title { grid-row: 1; }
+    .mod-desc { grid-row: 2; }
+    .mod-coach { grid-row: 3; }
+    .mod-list .module > * { position: relative; }
+    .module::after {
+      content: ""; grid-column: 2; grid-row: 1 / span 3; margin: -22px -30px -22px -30px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l);
+      box-shadow: var(--shadow-s); z-index: 0; transition: box-shadow .25s ease, border-color .25s ease;
+    }
+    .module:hover::after { box-shadow: var(--shadow-m); border-color: rgba(237,28,36,.28); }
+    .mod-title, .mod-desc, .mod-coach { z-index: 1; }
+    .module { margin-left: 0; z-index: 1; }
+  }
+
+  /* ---------- 8/9. PRICE + WHAT YOU GET ---------- */
+  .pricing { background: var(--ink); color: #fff; padding: var(--sec-pad) 0; overflow: hidden; isolation: isolate; }
+  .pricing::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(50% 40% at 50% 38%, rgba(237,28,36,.28), transparent 70%),
+      radial-gradient(30% 30% at 10% 90%, rgba(237,28,36,.10), transparent 70%);
+  }
+  .pricing h2 { text-align: center; color: #fff; max-width: 18ch; margin-left: auto; margin-right: auto; }
+  .pricing h2::after { margin-left: auto; margin-right: auto; }
+  .certificate-visual { text-align: center; margin: 0 auto 28px; max-width: 520px; }
+  .cert-cap {
+    display: inline-flex; align-items: center; gap: 12px; text-align: left;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; line-height: 1.4; letter-spacing: .02em;
+    color: var(--muted-light); margin: 0;
+  }
+  .cert-cap::before {
+    content: ""; flex-shrink: 0; width: 34px; height: 34px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ED1C24' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='9' r='6'/><path d='M8.5 14 7 22l5-3 5 3-1.5-8'/></svg>") center/contain no-repeat;
+  }
+  .price-card {
+    position: relative; max-width: 540px; margin: 0 auto; background: var(--paper); color: var(--text);
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 0 8px rgba(237,28,36,.10), 0 40px 90px rgba(0,0,0,.55);
+  }
+  .price-card-banner {
+    background: var(--red); color: #fff; text-align: center; padding: 14px 20px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, transparent 10px 20px);
+  }
+  .price-card-body { padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 44px) clamp(26px, 4vw, 36px); }
+  .price-card-name {
+    font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.15;
+    text-transform: uppercase; text-align: center; margin: 0 0 26px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    text-wrap: balance;
+  }
+  .price-code-label { text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .price-display { text-align: center; margin: 0 0 20px; }
+  .price-display .priceFull, .price-display .priceCode {
+    font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(72px, 13vw, 112px); line-height: .95;
+    color: var(--text); display: block; letter-spacing: -.005em;
+  }
+  .price-display .off { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+  .geo-fallback { display: none; text-align: center; font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
+  .geo-fallback.show { display: block; }
+  .code-line, .pay-line { text-align: center; font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0 auto 24px; max-width: 40ch; }
+  .code-line { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .price-card .cta-button { display: flex; width: 100%; }
+  .price-card .cta-button::after {
+    content: ""; width: 18px; height: 18px; flex-shrink: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14M13 6l6 6-6 6'/></svg>") center/contain no-repeat;
+    transition: transform .2s ease;
+  }
+  .price-card .cta-button:hover::after { transform: translateX(3px); }
+  .guarantee {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 20px 0 0; padding: 14px 18px; background: var(--stone); border-radius: 12px;
+    font-size: 13px; line-height: 1.55; color: var(--muted); text-align: center;
+  }
+  .guarantee::before {
+    content: ""; width: 22px; height: 22px; flex-shrink: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ED1C24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z'/><path d='m9 12 2 2 4-4'/></svg>") center/contain no-repeat;
+  }
+  .guarantee strong { color: var(--text); font-size: 14px; }
+  .what-you-get {
+    max-width: 540px; margin: 28px auto 0; padding: clamp(24px, 4vw, 34px);
+    background: rgba(255,255,255,.04); border: 1px solid var(--line-dark); border-radius: 20px;
+  }
+  .what-you-get h3 {
+    font-family: 'Anton', sans-serif; font-weight: 400; font-size: 22px; text-transform: uppercase;
+    line-height: 1.15; margin: 0 0 14px; color: #fff; letter-spacing: .01em;
+  }
+  .included-list { list-style: none; padding: 0; margin: 0; }
+  .included-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0; font-size: 15.5px; line-height: 1.55; color: #e2e3e7; border-bottom: 1px solid var(--line-dark);
+  }
+  .included-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  /* ---------- 6. PARTNERS ---------- */
+  .accred-sec { padding: var(--sec-pad) 0; background: var(--paper); }
+  .accred-sec p { font-size: 17px; line-height: 1.7; margin: 0; }
+  .partners h2 { text-align: center; }
+  .partners h2::after { margin-left: auto; margin-right: auto; }
+  .partner-grid {
+    list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center;
+    --cols: 3; --gap: 12px; gap: var(--gap);
+  }
+  @media (min-width: 640px) { .partner-grid { --cols: 4; --gap: 14px; } }
+  @media (min-width: 980px) { .partner-grid { --cols: 7; --gap: 16px; } }
+  .partner-grid li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+  .partner-grid li {
+    display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3;
+    background: var(--stone); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+    transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .partner-grid img { mix-blend-mode: multiply; max-height: 64px; width: auto; max-width: 100%; object-fit: contain; transition: filter .3s ease, opacity .3s ease; }
+  @media (hover: hover) {
+    .partner-grid img { filter: grayscale(1) contrast(1.05); opacity: .72; }
+    .partner-grid li:hover { background: var(--paper); box-shadow: var(--shadow-m); transform: translateY(-2px); }
+    .partner-grid li:hover img { filter: none; opacity: 1; }
+  }
+  @media (max-width: 600px) { .partner-grid img { max-height: 48px; } .partner-grid li { padding: 10px; } }
+
+  /* ---------- 10. FAQ ---------- */
+  .faq { padding: var(--sec-pad) 0; background: var(--stone); }
+
+  /* ---------- 11. TESTIMONIALS ---------- */
+  .testimonials { background: var(--ink); color: #fff; padding: var(--sec-pad) 0; overflow: hidden; }
+  .testimonials::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(40% 50% at 0% 100%, rgba(237,28,36,.14), transparent 70%);
+  }
+  .testimonials .wrap { max-width: 1100px; position: relative; }
+  .testimonials h2 { color: #fff; max-width: 20ch; }
+  .review-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 760px) { .review-grid { grid-template-columns: 1fr 1fr; gap: 22px; } }
+  .review {
+    position: relative; margin: 0; padding: 34px 30px 28px; border-top: 3px solid var(--red) !important; display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+    border: 1px solid var(--line-dark); border-radius: var(--radius-l);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .review:hover { border-color: rgba(237,28,36,.45); transform: translateY(-2px); }
+  .review::before {
+    content: "\201C"; position: absolute; top: 6px; right: 22px;
+    font-family: Georgia, 'Times New Roman', serif; font-size: 120px; line-height: 1; color: var(--red); opacity: .22;
+  }
+  .review p { color: #fff; font-size: clamp(17px, 1.8vw, 19px); line-height: 1.6; margin: 0 0 22px; font-weight: 500; }
+  .review cite {
+    font-style: normal; font-size: 13px; line-height: 1.5; color: var(--muted-light);
+    padding-top: 16px; border-top: 1px solid var(--line-dark);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: #08080a; color: var(--muted-light); padding: 44px 0 52px; font-size: 13px; line-height: 1.6; border-top: 1px solid var(--line-dark); }
+  footer .wrap { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; }
+  footer .accred { color: #fff; font-weight: 700; letter-spacing: .04em; }
+  footer a { color: var(--muted-light); }
+  footer a:hover { color: #fff; }
+  footer .links { display: flex; gap: 6px 8px; flex-wrap: wrap; justify-content: center; }
+  footer .links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+
+  /* ---------- EXIT POPUP ---------- */
+  .exit-modal-overlay {
+    position: fixed; inset: 0; background: rgba(8, 8, 10, 0.78); z-index: 9000;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .exit-modal-overlay.visible { display: flex; animation: exitFade 0.25s ease-out; }
+  @keyframes exitFade { from { opacity: 0 } to { opacity: 1 } }
+  .exit-modal {
+    background: var(--paper); border-radius: 24px; max-width: 540px; width: 100%;
+    padding: 56px 30px 34px; position: relative; text-align: center; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+  }
+  .exit-modal::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--red); }
+  .exit-modal-close {
+    position: absolute; top: 12px; right: 12px; background: var(--stone); border: 0; font-size: 26px; line-height: 1;
+    color: var(--muted); cursor: pointer; width: 44px; height: 44px; border-radius: 50%; font-family: 'Inter', sans-serif;
+  }
+  .exit-modal-close:hover { color: var(--text); background: var(--stone-2); }
+  .exit-modal h2 { font-size: clamp(30px, 5.5vw, 48px); margin: 0 0 18px; }
+  .exit-modal h2::after { margin-left: auto; margin-right: auto; }
+  .exit-modal p { font-size: 16px; line-height: 1.6; margin: 0 auto 20px; max-width: 420px; color: #3a3a40; }
+  .exit-code {
+    display: inline-block; font-family: 'Anton', sans-serif; font-size: clamp(26px, 4.5vw, 34px); letter-spacing: 0.08em;
+    color: var(--red); margin: 4px 0 26px; padding: 12px 26px; border: 2px dashed var(--red); border-radius: 12px;
+    background: rgba(237,28,36,.05);
+  }
+  .exit-modal .cta-button { display: flex; width: 100%; max-width: 380px; margin: 0 auto; padding: 18px 20px; font-size: 15px; }
+  .exit-modal-nothanks {
+    display: block; margin: 10px auto 0; background: none; border: 0; font-family: 'Inter', sans-serif; min-height: 44px; padding: 0 16px;
+    font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+
+  /* ---------- STICKY BAR ---------- */
+  .sticky-cta {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,13,15,.92); border-top: 1px solid rgba(255,255,255,.08);
+    -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px);
+    padding: 12px var(--gutter); transform: translateY(110%); transition: transform 0.3s ease;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.3);
+  }
+  .sticky-cta::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--red); }
+  .sticky-cta.visible { transform: translateY(0); }
+  .sticky-cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .sticky-cta-text { font-weight: 700; color: #fff; font-size: 15px; line-height: 1.35; }
+  .sticky-cta .cta-button { padding: 12px 26px; font-size: 13px; flex-shrink: 0; }
+  body.sticky-active { padding-bottom: 76px; }
+
+  /* ---------- REVEAL MOTION (JS + motion-OK only; content is visible otherwise) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .hero .reveal { transition-duration: .9s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 600px) {
+    .logo-img { height: 34px; }
+    .header-meta { display: none; }
+    .header-cta { padding: 10px 20px; font-size: 12px; }
+    .eyebrow { font-size: 11px; letter-spacing: .12em; }
+    .badges li { font-size: 13.5px; }
+    .faculty-line { padding: 16px 16px 16px 58px; font-size: 14.5px; }
+    .faculty-line::before { left: 16px; width: 28px; height: 28px; }
+    .why-list li { padding: 22px 20px 24px; }
+    .why-list li::before { font-size: 34px; margin-bottom: 14px; }
+    .enables li { padding: 16px 18px; font-size: 16px; }
+    .faq-item summary { padding: 18px 18px; font-size: 16px; }
+    .faq-body { padding: 0 18px 20px; }
+    .module { padding: 22px 18px 20px; }
+    .module::before { font-size: 40px; }
+    .review { padding: 28px 22px 24px; }
+    .review::before { right: 16px; font-size: 96px; }
+    .sticky-cta { padding: 10px 14px; }
+    .sticky-cta-text { font-size: 13px; }
+    .sticky-cta .cta-button { padding: 10px 16px; font-size: 12px; }
+    body.sticky-active { padding-bottom: 68px; }
+  }
+  .pay-line-below { margin-top: 14px !important; margin-bottom: 16px !important; }
+
+  /* ================= PREVIEW ADDITIONS (not on the live template) ================= */
+  :root { --pv-h: 0px; }
+  body { padding-top: var(--pv-h); }
+  header { top: var(--pv-h); }
+  section { scroll-margin-top: calc(84px + var(--pv-h)); }
+  .preview-banner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9500;
+    display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+    min-height: var(--pv-h); padding: 6px 14px;
+    background: #1b1b1f; color: #ffe066; border-bottom: 2px solid #ffd21f;
+    font: 600 12.5px/1.4 'Inter', sans-serif; letter-spacing: .02em; text-align: center;
+  }
+  .preview-banner button {
+    font: 700 11px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    background: #ffd21f; color: #1b1b1f; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; min-height: 28px;
+  }
+  @media (max-width: 600px) {
+    .preview-banner { flex-wrap: nowrap; justify-content: space-between; text-align: left; font-size: 10.5px; line-height: 1.35; gap: 10px; padding: 5px 12px; }
+    .preview-banner button { flex-shrink: 0; padding: 6px 9px; font-size: 10px; }
+  }
+
+  /* Open placeholders: yellow highlighted boxes */
+  .ph {
+    display: inline; background: #fff3a3; color: #4a3b00; border: 2px dashed #d9a900; border-radius: 6px;
+    padding: 1px 7px; font-weight: 600; font-size: .92em; line-height: 1.7;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .ph.block { display: block; padding: 14px 18px; line-height: 1.55; max-width: 68ch; }
+  .partners .ph.block { margin: 0 auto; text-align: center; }
+
+  /* Neutral dark image block in place of the hero photo (same layout and mask as the Youth hero image) */
+  .hero-ph {
+    display: block; width: 100%; aspect-ratio: 2190 / 1443; opacity: .85;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid slice'><g fill='none' stroke='white' stroke-opacity='.28' stroke-width='3'><rect x='20' y='20' width='1010' height='640'/><line x1='525' y1='20' x2='525' y2='660'/><circle cx='525' cy='340' r='91.5'/><rect x='20' y='138.5' width='165' height='403'/><rect x='865' y='138.5' width='165' height='403'/><rect x='20' y='248.5' width='55' height='183'/><rect x='975' y='248.5' width='55' height='183'/><path d='M185 267 A91.5 91.5 0 0 1 185 413'/><path d='M865 267 A91.5 91.5 0 0 0 865 413'/></g><g fill='white' fill-opacity='.35'><circle cx='525' cy='340' r='4'/><circle cx='130' cy='340' r='3.5'/><circle cx='920' cy='340' r='3.5'/></g></svg>") center / cover no-repeat,
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 8%, transparent 8% 16%),
+      linear-gradient(135deg, #1f4a30 0%, #173a26 50%, #0f2618 100%); /* 30 Sep (Neil): subtle football pitch in place of the plain dark block */
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 56%);
+            mask-image: linear-gradient(to bottom, #000 30%, transparent 56%);
+  }
+  @media (min-width: 900px) {
+    .hero-ph {
+      opacity: .9;
+      -webkit-mask-image: linear-gradient(to bottom, #000 28%, transparent 62%), linear-gradient(to right, transparent 0%, #000 42%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to bottom, #000 28%, transparent 62%), linear-gradient(to right, transparent 0%, #000 42%);
+              mask-composite: intersect;
+    }
+  }
+
+  /* Guide-download slot under the discover list */
+  .guide-slot {
+    margin: clamp(28px, 4vw, 40px) 0 0; padding: 22px 24px; border-radius: var(--radius);
+    background: rgba(255,255,255,.06); border: 1px solid var(--line-dark); border-left: 3px solid var(--red);
+    font-size: 16.5px; line-height: 1.6; color: #ececef;
+  }
+  .guide-slot p { margin: 0; }
+  .guide-slot p + p { margin-top: 12px; }
+
+  /* Callout spacing: a dark callout followed by a paragraph gets clear space; nothing doubles at section end */
+  .why-close + p, .faculty-line + p, .guide-slot + p { margin-top: 32px; }
+  .why-sec .why-close:last-child, .tab-panel > :last-child, .guide-slot:last-child { margin-bottom: 0; }
+
+  /* Price line under the price heading */
+  .price-line { text-align: center; font-size: clamp(17px, 1.9vw, 19px); line-height: 1.6; color: #d4d5da; max-width: 52ch; margin: 0 auto 36px; }
+  .currency-line { display: block; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 18px; }
+  .modules .intro { display: block; max-width: 68ch; }
+  .mod-desc { margin-bottom: 0; }
+  .accred-sec.partners { padding-bottom: 0; }
+  footer .brand { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.15; text-transform: uppercase; color: #fff; letter-spacing: .01em; max-width: 30ch; }
+
+  /* ---------- 30 Sep (Neil): subtle football pitch behind the dark sections, matching the hero ---------- */
+  .enables-sec::before {
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid meet'><g fill='none' stroke='white' stroke-opacity='.11' stroke-width='3'><rect x='20' y='20' width='1010' height='640'/><line x1='525' y1='20' x2='525' y2='660'/><circle cx='525' cy='340' r='91.5'/><rect x='20' y='138.5' width='165' height='403'/><rect x='865' y='138.5' width='165' height='403'/><rect x='20' y='248.5' width='55' height='183'/><rect x='975' y='248.5' width='55' height='183'/><path d='M185 267 A91.5 91.5 0 0 1 185 413'/><path d='M865 267 A91.5 91.5 0 0 0 865 413'/></g><g fill='white' fill-opacity='.11'><circle cx='525' cy='340' r='4'/><circle cx='130' cy='340' r='3.5'/><circle cx='920' cy='340' r='3.5'/></g></svg>") right -8% center / auto 118% no-repeat,
+      radial-gradient(60% 70% at 100% 50%, rgba(31,74,48,.55), transparent 75%),
+      radial-gradient(40% 50% at 100% 0%, rgba(237,28,36,.07), transparent 70%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  }
+  .pricing::before {
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid meet'><g fill='none' stroke='white' stroke-opacity='.13' stroke-width='3'><rect x='20' y='20' width='1010' height='640'/><line x1='525' y1='20' x2='525' y2='660'/><circle cx='525' cy='340' r='91.5'/><rect x='20' y='138.5' width='165' height='403'/><rect x='865' y='138.5' width='165' height='403'/><rect x='20' y='248.5' width='55' height='183'/><rect x='975' y='248.5' width='55' height='183'/><path d='M185 267 A91.5 91.5 0 0 1 185 413'/><path d='M865 267 A91.5 91.5 0 0 0 865 413'/></g><g fill='white' fill-opacity='.13'><circle cx='525' cy='340' r='4'/><circle cx='130' cy='340' r='3.5'/><circle cx='920' cy='340' r='3.5'/></g></svg>") left -30% center / auto 112% no-repeat,
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid meet'><g fill='none' stroke='white' stroke-opacity='.13' stroke-width='3'><rect x='20' y='20' width='1010' height='640'/><line x1='525' y1='20' x2='525' y2='660'/><circle cx='525' cy='340' r='91.5'/><rect x='20' y='138.5' width='165' height='403'/><rect x='865' y='138.5' width='165' height='403'/><rect x='20' y='248.5' width='55' height='183'/><rect x='975' y='248.5' width='55' height='183'/><path d='M185 267 A91.5 91.5 0 0 1 185 413'/><path d='M865 267 A91.5 91.5 0 0 0 865 413'/></g><g fill='white' fill-opacity='.13'><circle cx='525' cy='340' r='4'/><circle cx='130' cy='340' r='3.5'/><circle cx='920' cy='340' r='3.5'/></g></svg>") right -30% center / auto 112% no-repeat,
+      radial-gradient(35% 60% at 0% 50%, rgba(31,74,48,.45), transparent 75%),
+      radial-gradient(35% 60% at 100% 50%, rgba(31,74,48,.45), transparent 75%),
+      radial-gradient(50% 40% at 50% 38%, rgba(237,28,36,.08), transparent 70%);
+    /* pitch sits at the sides only, so no line runs behind the price card or the What-you-get box */
+    -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 28%, transparent 72%, #000 100%);
+            mask-image: linear-gradient(to right, #000 0%, transparent 28%, transparent 72%, #000 100%);
+  }
+  .testimonials::before {
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid meet'><g fill='none' stroke='white' stroke-opacity='.13' stroke-width='3'><rect x='20' y='20' width='1010' height='640'/><line x1='525' y1='20' x2='525' y2='660'/><circle cx='525' cy='340' r='91.5'/><rect x='20' y='138.5' width='165' height='403'/><rect x='865' y='138.5' width='165' height='403'/><rect x='20' y='248.5' width='55' height='183'/><rect x='975' y='248.5' width='55' height='183'/><path d='M185 267 A91.5 91.5 0 0 1 185 413'/><path d='M865 267 A91.5 91.5 0 0 0 865 413'/></g><g fill='white' fill-opacity='.13'><circle cx='525' cy='340' r='4'/><circle cx='130' cy='340' r='3.5'/><circle cx='920' cy='340' r='3.5'/></g></svg>") left -8% center / auto 118% no-repeat,
+      radial-gradient(60% 70% at 0% 50%, rgba(31,74,48,.5), transparent 75%);
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 50%);
+            mask-image: linear-gradient(to left, transparent 0%, #000 50%);
+  }
+  .guide-slot a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 980px) { .facts-grid li:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+  @media (min-width: 600px) and (max-width: 979px) { .facts-grid li:last-child:nth-child(2n+1) { grid-column: 1 / -1; } }
+
+  /* 30 Dec 2026 rebuild: long-read sections, reviews beside the claim they support */
+  .points{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px;max-width:60ch}.points li{display:flex;gap:14px;font-size:17px;line-height:1.5;color:#e6e6ea}.points strong{color:#fff}
+  .points li::before,.card-list li::before{content:"";flex-shrink:0;width:22px;height:22px;margin-top:2px;background:var(--check) center/contain no-repeat}
+  .hero .hammer{max-width:21ch;font-size:clamp(36px,5vw,64px)}
+  @media(min-width:980px){.facts-grid{grid-template-columns:repeat(5,1fr)}.facts-grid li{flex-direction:column;gap:12px}}
+  .hero-image{left:0;right:0;width:100%;height:clamp(230px,64vw,340px)}.hero-image img{width:100%;height:100%;object-fit:cover;object-position:58% 45%;opacity:.95;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+  .hero{padding-top:clamp(240px,66vw,350px)}
+  @media(max-width:899px){.hero::before{background:none}}
+  @media(min-width:900px){.hero{padding-top:clamp(72px,7vw,104px)}.hero-image{left:auto;right:0;width:56vw;height:100%}.hero-image img{object-position:42% 40%;opacity:1;filter:brightness(1.12) contrast(1.06) saturate(1.15);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 46%);mask-image:linear-gradient(to right,transparent 0%,#000 46%);-webkit-mask-composite:source-over;mask-composite:add}
+    .hero::before{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 48%,rgba(13,13,15,.86) 60%,rgba(13,13,15,.35) 74%,rgba(13,13,15,0) 88%)}.hero-inner{max-width:640px}.hero .subhead{width:min(760px,62vw);max-width:none;font-size:clamp(17px,1.45vw,20px);text-shadow:0 1px 10px rgba(13,13,15,.8)}}
+  @media(min-width:900px) and (max-width:1439px){.hero::before{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 48%,rgba(13,13,15,.74) 60%,rgba(13,13,15,.5) 66%,rgba(13,13,15,.12) 76%,rgba(13,13,15,0) 86%)}.hero-image img{object-position:46% 40%}}
+  .price-card,.g-box,.pricing .rv{max-width:660px}
+  .facts-grid{background:var(--paper);gap:0}.facts-grid li{border-bottom:1px solid var(--line)}.facts-grid li:last-child{border-bottom:0}
+  @media(min-width:980px){.facts-grid li{border-bottom:0;border-right:1px solid var(--line)}.facts-grid li:last-child{border-right:0}}
+  .sticky-cta:not(.visible){visibility:hidden;box-shadow:none}
+  [hidden]{display:none!important}#exitModalGo{text-wrap:balance}
+  .ft{display:block}.ft::first-letter{text-transform:uppercase}
+  .partners .partner-grid{margin-bottom:0}.accred-sec.partners{padding:var(--sec-pad) 0}
+  .price-card .cta-button.large{letter-spacing:.05em;padding:20px 22px;text-wrap:balance}.last .cta-button{text-wrap:balance}
+  @media(max-width:359px){.sticky-cta-inner{gap:8px;padding-left:10px;padding-right:10px;box-sizing:border-box;width:100%;max-width:100vw}.sticky-cta-text{min-width:0;flex:1 1 0}.sticky-cta .cta-button{white-space:normal;flex:0 1 130px;min-width:0;font-size:11px;padding:10px 12px;letter-spacing:.04em}}
+  @media(max-width:480px){.header-cta{font-size:12px;padding:10px 14px;letter-spacing:.04em;white-space:normal;flex-shrink:1;min-width:0}}
+  .read{padding:var(--sec-pad) 0;background:var(--paper)}.read.stone{background:var(--stone)}.read .wrap{max-width:820px}
+  .read h2,.modules h2,.faq h2,.accred-sec h2{font-size:clamp(30px,4.4vw,48px);line-height:1.08;text-wrap:balance}
+  .read p{font-size:18px;line-height:1.7;margin:0 0 18px;color:#2a2a2e}
+  .read.dark{background:var(--ink)}.read.dark h2{color:#fff}.read.dark p{color:#d9dade}.read.dark .brand-line{border-color:var(--line-dark)}
+  .last .wrap{text-align:center}.last h2::after{margin-left:auto;margin-right:auto}.last .cta-button{margin:14px 0 16px}.read.dark p.small{font-size:15px;color:var(--muted-light);margin:0}
+  .pic{display:block;width:100%;height:auto;border-radius:var(--radius);margin:28px 0}
+  .rv{margin:28px 0;padding:22px 26px;border-left:4px solid var(--red);background:var(--paper);border-radius:0 var(--radius) var(--radius) 0;box-shadow:var(--shadow-s)}
+  .rv p,.read .rv p{font-size:18px;line-height:1.6;font-style:italic;color:var(--text);margin:0 0 10px}.rv cite{font-style:normal;font-size:14px;line-height:1.5;color:var(--muted)}
+  .accred-sec .rv{max-width:760px;background:var(--stone)}.logo-line{font-weight:700;margin:36px 0 18px}
+  .accred-sec p.taught-by{text-align:center;max-width:760px;margin:0 auto 30px;font-size:18px;line-height:1.6}
+  .accred-sec h2{text-align:center}.accred-sec p.logo-line{text-align:center;max-width:none;margin:0 0 18px}.accred-sec p.under-logos{max-width:760px;margin:40px auto 0;font-size:18px;line-height:1.6}.accred-sec .rv{margin-left:auto;margin-right:auto}
+  .modules .intro{display:block;font-size:18px;color:#2a2a2e;max-width:62ch}.mod-title{font-size:clamp(20px,2.4vw,24px)}.mod-title .mod-num{margin:8px 0 0;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--muted)}.mod-desc p{margin:0}
+  .pricing h2{max-width:24ch;font-size:clamp(30px,4.6vw,50px);text-wrap:balance}.pricing .rv{margin:0 auto 32px}.currency-line{text-align:center}
+  .card-list{list-style:none;margin:22px 0 26px;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}.card-list li{display:flex;gap:12px;font-size:15.5px;line-height:1.5}
+  .g-box{margin:28px auto 0;padding:26px 28px;border:1px solid var(--line-dark);border-radius:20px;background:rgba(255,255,255,.05)}.g-box h3,.free-box h3{font-size:20px;line-height:1.3;margin:0 0 8px}.g-box p{margin:0;color:#d9dade}
+  .free-box{margin-top:36px;padding:26px 28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.free-box p{margin:0 0 12px}.free-box a{color:var(--red);font-weight:700}
+  html:not(.js) .needs-price,html:not(.js) .sticky-cta,html:not(.js) .price-display{display:none}html.js noscript{display:none}
+  .video-sec { background: var(--ink); color: #fff; padding: clamp(44px, 6vw, 72px) 0 calc(clamp(44px, 6vw, 72px) + 28px); }
+  .video-sec h2 { color: #fff; font-size: clamp(30px, 4vw, 46px); margin-bottom: clamp(22px, 3vw, 32px); }
+  .video-frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--line-dark), var(--shadow-l);
+  }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+  .video-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .video-play .play-label {
+    position: absolute; right: 4%; bottom: 7%; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    background: var(--red); color: #fff; border-radius: 999px; padding: 14px 26px 14px 22px;
+    font: 800 15px/1 'Inter', sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: background .18s ease;
+  }
+  .video-play:hover .play-label { background: var(--red-deep); }
+  .video-play:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+  @media (max-width: 600px) { .video-play .play-label { padding: 8px 13px 8px 10px; font-size: 13px; min-height: 34px; gap: 7px; right: 8px; bottom: 10px; } }
+  /* 30 Dec: touchline photo. On a computer the coach and the match sit beside the headline, and the benefits run full width below. */
+  .hero-image img{object-position:0% 30%}
+  @media(min-width:900px){
+    .hero{padding-top:clamp(56px,5vw,80px)}
+    .hero-image{width:54vw;height:auto}
+    .hero-image img{height:auto;aspect-ratio:1400/1010;object-position:0 0;filter:brightness(1.05) contrast(1.04);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%),linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 22%),linear-gradient(to bottom,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+    .hero::before{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 44%,rgba(13,13,15,.35) 56%,rgba(13,13,15,0) 64%)}
+    .hero-inner{max-width:none}.hero .hammer{max-width:min(46vw,620px);font-size:clamp(36px,4.3vw,64px)}.hero .eyebrow{max-width:min(42vw,490px)}
+    .hero .subhead{width:auto;max-width:min(42vw,580px)}
+    .points{max-width:none;grid-template-columns:repeat(6,1fr);gap:20px 32px;margin-top:36px}.points li{grid-column:span 2}.points li:nth-child(n+4){grid-column:span 3}
+  }
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yxlj5hhdkk");
+</script>
+<!-- Meta click-id capture. Posts fbclid to /api/fb-click so a sale can be matched
+     back to the ad on more than hashed email alone. See shared/fb-click.js. -->
+<script src="/shared/fb-click.js" defer></script>
+<script src="/shared/signalsend.js" defer></script>
+</head>
+
+<body>
+<header>
+  <div class="wrap-wide">
+    <a class="logo" href="https://www.isspf.com" target="_blank" rel="noopener noreferrer" aria-label="ISSPF home (opens in new tab)">
+      <img class="logo-img" src="logo.jpg" alt="ISSPF" onerror="this.classList.add('missing');" />
+      <span class="logo-text">ISSPF</span>
+    </a>
+    <div class="header-right">
+      
+      <a class="cta-button header-cta" href="#enrol">Enrol on the course</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-image"><picture><source media="(min-width:900px)" srcset="coach-touchline-wide.jpg" /><img src="coach-touchline.jpg" alt="A coach on the touchline writing notes during a soccer match" width="1600" height="930" /></picture></div>
+  <div class="wrap-wide"><div class="hero-inner">
+    <p class="eyebrow">Certificate in Modern Soccer Coaching · An online course for anyone who coaches a team, from under-9s to adults</p>
+    <h1 class="hammer">How to design soccer sessions built to fix what keeps going wrong in your matches</h1>
+    <p class="subhead">Stop piecing drills together. ISSPF will show you how to take one problem from your matches and build your next training session around it, from the warm-up to the game at the end, so that when the same problem comes up on match day, your players can deal with it themselves.</p>
+    <ul class="points"><li><span><strong>Start from your last match, as professional coaches do,</strong> and fix what cost you</span></li><li><span><strong>Be ready for surprises, such as missing players or a drill that's too hard,</strong> so you know what to change and can still run a good session with confidence</span></li><li><span><strong>Get drills and practices to use, such as five players keeping the ball from three,</strong> so your players can keep it in a match too</span></li><li><span><strong>Do your fitness work with the ball,</strong> so your players get match fit without running laps</span></li><li><span><strong>Fit any practice to your team, from <span style="white-space:nowrap">under-9s</span> to adults,</strong> and get them using it on match day</span></li></ul>
+  </div></div>
+</section>
+
+<section class="video-sec" id="video">
+  <div class="wrap">
+    <h2>Get your team ready for your next match the way professional teams do</h2>
+    <div class="video-frame" data-video-src="https://customer-9w5x94b5hgokrmym.cloudflarestream.com/c9e9cd91b97d1dfd21562961ed013618/iframe?autoplay=true&amp;letterboxColor=transparent&amp;primaryColor=%23ED1C24" data-video-title="Certificate in Modern Soccer Coaching: course video">
+      <button class="video-play" type="button" aria-label="Watch how: course video, 2 minutes 56 seconds">
+        <img src="/modern-soccer-coaching/video-poster.jpg" alt="" width="1280" height="720" loading="lazy" />
+        <span class="play-label" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Watch how (2:56)</span>
+      </button>
+      <noscript><a href="https://customer-9w5x94b5hgokrmym.cloudflarestream.com/c9e9cd91b97d1dfd21562961ed013618/iframe?autoplay=true&amp;letterboxColor=transparent&amp;primaryColor=%23ED1C24">Watch the course video (2:56)</a></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap-wide"><ul class="facts-grid"><li><span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><strong>Online</strong><span class="ft">watch on any device</span></div></li><li><span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>At your own pace</strong><span class="ft">fit it around work, training and match days</span></div></li><li><span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><strong>Six modules</strong><span class="ft">how to fix what your team finds hardest, one session at a time</span></div></li><li><span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Watch any module again</strong><span class="ft">go back to it the night before training, so it's fresh in your mind when your players turn up</span></div></li><li><span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><div><strong>Certificate included</strong><span class="ft">an ISSPF Certificate of Achievement to add to your coaching CV</span></div></li></ul></div></section>
+
+<section class="read"><div class="wrap"><h2>Why the same problem keeps coming back, even after you've found a good drill for it</h2>
+<p>If the same thing keeps going wrong in your matches, you've probably already tried to coach it.</p>
+<p>Say your team keeps winning the ball and giving it straight back. You find a good drill for that and run it at training. It goes well.</p>
+<p>Then it's match day. Your team wins the ball, two passes later it's gone, and you're shouting the same thing you shouted last week.</p>
+<p>There may have been nothing wrong with the drill. But the warm-up had nothing to do with winning the ball. Then came a few laps for fitness, and a game where anything went.</p>
+<p>It's easily done. When you plan the warm-up, the drills, the fitness and the game separately, the problem from your match only gets worked on in one of them.</p>
+<p>And you drive home not sure whether your players got any better at the thing that cost you in your last match.</p></div></section>
+
+<section class="read stone"><div class="wrap"><h2>Choose your drills last, and fix what went wrong in your match</h2>
+<p>On ISSPF's Certificate in Modern Soccer Coaching, you'll learn a better way to plan that same night. Before you look for a drill, you decide what you want your players to do in the first few seconds after they win the ball. That's what tonight's for.</p>
+<p>So the warm-up finishes on the kind of movement they'll need in the first practice, four against four with three extra players. The team that wins the ball spreads out to keep it, and the team that's lost it hunts together to win it back. Nobody runs laps, because that's plenty of running.</p>
+<p>Then comes the game at the end, with a scoring rule that rewards your players for keeping the ball once they've won it. So when your team wins the ball on match day, they can get their heads up, pick a pass and keep it, without waiting for you to shout.</p>
+<img class="pic reveal" src="small-area.jpg" alt="A young player keeping the ball in a match while opponents close in" width="1000" height="666" loading="lazy" />
+<p>It's how professional coaches design a training session, and you can do it with your own team. They start with what let the team down in the last match and what the next one needs, then choose the drill. So when something different goes wrong next month, you start putting it right at your very next session.</p>
+<blockquote class="rv reveal"><p>"The clear module structure allowed me to build both theoretical understanding and practical skills, significantly improving my training session planning and player workload management."</p><cite>Trustpilot review of another ISSPF course, Physical Training and Soccer Methodology</cite></blockquote></div></section>
+
+<section class="modules" id="modules"><div class="wrap"><h2>Learn how Pros plan a full training session, one part at a time</h2><p class="intro">First you decide what the session's for. Then you take each part in turn, until they're all working towards match day. Some of the drills are used in the professional game, and you'll learn to fit them to your team.</p><div class="mod-list"><article class="module reveal"><h3 class="mod-title">Decide what your session's for, and make every drill count in your next match<span class="mod-num">Module 1: Applying a Coaching Structure for Soccer</span></h3><div class="mod-desc"><p>What's the one thing your next session needs to fix? You'll learn how to decide, and what to change when players don't show up. You'll also learn when to step in and how much to say, so your players spend the night playing, not listening.</p></div></article><article class="module reveal"><h3 class="mod-title">Match your warm-up to the first drill, so your players start sharp<span class="mod-num">Module 2: A Periodized Approach to Warming Up in Soccer</span></h3><div class="mod-desc"><p>The end of your warm-up should change with your first drill. You'll learn what suits a small, tight practice and what suits a bigger one, so your players are switched on when the drill starts. You'll also see how short it can be, so there's more time for the game at the end.</p></div></article><article class="module reveal"><h3 class="mod-title">Coach skills that hold up under pressure<span class="mod-num">Module 3: Technical Development in Soccer</span></h3><div class="mod-desc"><p>Players who pass well in a square can still struggle in a match. You'll see how one extra player changes a simple passing drill, and what to check in a player's first touch, so your players can find a pass when they're closed down.</p></div></article><article class="module reveal"><h3 class="mod-title">Work on fitness without playing less soccer<span class="mod-num">Module 4: Periodization for Soccer Conditioning</span></h3><div class="mod-desc"><p>Change the size of the area and you change the running your players do. You'll learn which games give short bursts and which give longer sprints, so you won't have to choose between fitness and soccer when you've only got an hour.</p></div></article><article class="module reveal"><h3 class="mod-title">Teach your players to keep the ball and play forward<span class="mod-num">Module 5: Possession Periodization for Soccer Coaching</span></h3><div class="mod-desc"><p>You'll learn to give your players an aim, such as scoring by playing a one-two through a simple setup. One study points to something good passers do before the ball reaches them. You'll see what it is, so your players can spot the pass forward sooner.</p></div></article><article class="module reveal"><h3 class="mod-title">Finish with a game that gets your team ready for match day<span class="mod-num">Module 6: Training Games to Maximize Soccer Performance</span></h3><div class="mod-desc"><p>Telling players they only get two touches can stop them learning the very thing you're coaching. You'll learn when a touch limit helps and what to use when it doesn't, including a scoring rule that has players looking for space instead of forcing the ball through a crowd.</p></div></article></div></div></section>
+
+<section class="read stone"><div class="wrap"><h2>Plan like professional teams do, and send your team out ready for what beat them last time</h2>
+<p>You might be the parent who said yes to running your child's team, a volunteer at an amateur club, or on the staff of a professional one. Whichever you are, you start with a problem from your last match, then change the area, the numbers and the rules until your players have cracked it.</p>
+<p><strong>If you're new to coaching,</strong> start with one thing your team struggles with. You'll build the whole night around it, so you turn up knowing what to run, and your players learn to deal with it in a match.</p>
+<blockquote class="rv reveal"><p>"The lectures were delivered in a simple way which was so easy to understand."</p><cite>Madzibaba "Cocotelli" Maiki, Malawi, in a Trustpilot review of ISSPF</cite></blockquote>
+<p><strong>If you've coached for years and already plan your sessions,</strong> look at your last one. How much of it worked on what went wrong in the match before? Even a good session can spend just one drill on it. You'll get every part working on it, so when it comes up again, your players have already dealt with it at training.</p>
+<blockquote class="rv reveal"><p>"I have been coaching for 25 years and still consider myself a 'student of the game'... I highly recommend ISSPF courses to heighten your knowledge."</p><cite>Trustpilot review of another ISSPF course, Physical Training and Soccer Methodology</cite></blockquote></div></section>
+
+<section class="read dark"><div class="wrap"><h2>Picture the same problem coming up on match day, and your players sorting it out themselves</h2>
+<p>You've planned your next session around one thing from your last match, and told your players what it is in one sentence.</p>
+<p>Three of them don't show up. You make the area smaller and carry on, because you know which part of the plan matters most.</p>
+<p>A player asks, "Why are we doing this?" You remind them of the last match, and they get going.</p>
+<p>In the game at the end, last week's problem comes up again. You see who's got it and who needs more help.</p>
+<p>Then it's match day. Your team wins the ball. Last week, it was gone two passes later. But this time, two players spread out before you've said a word, and five passes later, one of them's through on goal.</p>
+<p class="brand-line">Anyone can show you the drill. We make sure you can explain it.</p></div></section>
+
+<section class="pricing" id="enrol"><div class="wrap"><h2>Take the course once, and improve your team for every match you coach</h2>
+<p class="price-line">You could look for another drill this week and hope it's enough by the weekend. Or you could build the session your players need, and see if it's working before match day.</p><blockquote class="rv reveal"><p>"I was doing so many things wrong. Thanks to this course I know exactly what to do. I'm going to the ground with confidence because I'm in control now."</p><cite>Trustpilot review of another ISSPF course, Soccer Training and Football Methodology</cite></blockquote>
+<div class="price-card"><div class="price-card-body"><h3 class="price-card-name">Certificate in Modern Soccer Coaching</h3>
+<div class="price-display"><span class="price priceFull"></span></div><p class="currency-line" id="payLocal">You pay once. There's no subscription.</p><p class="currency-line" id="payUsd" hidden>You pay once, in US dollars.</p>
+<noscript><p class="currency-line">You'll see the price on the next page before you pay.</p></noscript>
+<ul class="card-list"><li><span><strong>Six online modules,</strong> so you can fix last week's problem at training</span></li><li><span><strong>Drills and practices to use with your team,</strong> such as five against three and four against four, with the reasons behind them, so you can change them when players are missing or a drill's too hard</span></li><li><span><strong>Modules you can watch again before training,</strong> so you know what to say when your players are in front of you</span></li><li><span><strong>Taught in English,</strong> with subtitles in English, Spanish, French, Dutch, German and Italian</span></li><li><span><strong>An ISSPF Certificate of Achievement,</strong> included in the price</span></li></ul>
+<a class="cta-button large" href="/smm/modern-soccer-coaching-checkout/">Enrol and plan like the Pros</a><p class="pay-line pay-line-below">Pay by card or PayPal. If PayPal Pay Later is available to you, you can spread the cost.</p></div></div>
+<div class="g-box"><h3>You've got a 30-day money-back guarantee, so try it with your team</h3><p>Start the course and use it at training. If it isn't right for you, contact us within 30 days of paying and we'll refund the full price.</p></div></div></section>
+
+<section class="faq"><div class="wrap"><h2>Will it work for the team you coach?</h2><div class="faq-list"><details class="faq-item"><summary><span>I've read your free report, <em>Why Good Drills Don't Always Make a Good Soccer Session</em>. What does the course add?</span></summary><div class="faq-body"><p>The report gives you one full session and a blank page for the next. The course teaches you what to put on it: how much space, how many players in each group, when to stop play and how to score the game at the end. So when something goes wrong in a match, you can fix it at training.</p></div></details><details class="faq-item"><summary><span>I'm new, and I coach my child's <span style="white-space:nowrap">under-9s</span>. Is it pitched too high?</span></summary><div class="faq-body"><p>No. Technical terms are explained, and you can watch any part again. You plan for <span style="white-space:nowrap">under-9s</span> the same way as for adults, with a smaller area, simpler rules and plenty of fun in the game at the end.</p></div></details><details class="faq-item"><summary><span>I only get one night a week. Is it worth it?</span></summary><div class="faq-body"><p>Yes. Spend it all on one problem from your last match. The lectures cover grassroots teams with 45 minutes or an hour a week, so you'll see how it fits.</p></div></details><details class="faq-item"><summary><span>I've got my coaching badges and I plan my own sessions. What would I learn that's new?</span></summary><div class="faq-body"><p>How to work back from the match. You'll make the warm-up, the drills you already like and the game at the end all work on your team's biggest problem, and see whether your players have got it before they play again.</p></div></details><details class="faq-item"><summary><span>Can't I find this on YouTube, or use a ready-made plan?</span></summary><div class="faq-body"><p>You'll find plenty of drills there, and some are good. But they were chosen for somebody else's team. This course gives you drills and practices, and teaches you to choose and change them for the players you've got.</p></div></details><details class="faq-item"><summary><span>Will my players improve?</span></summary><div class="faq-body"><p>Yes. Players get better at what they practise, and the thing that's costing you in matches gets a full session. If they need longer, you know what next week's session is for.</p></div></details><details class="faq-item"><summary><span>How does the course work?</span></summary><div class="faq-body"><p>Once you've paid, we'll email your login details within a few minutes, so you can start straight away. Modules 2 to 6 each have a short multiple-choice test, and you'll get an ISSPF Certificate of Achievement.</p></div></details></div></div></section>
+
+<section class="read dark last" id="last"><div class="wrap"><h2>What went wrong in your last match?</h2>
+<p>You've probably thought of something already. That's what your next session is for.</p><p>If three points got away last weekend, enrol now and give your players a whole session on what cost you. Then when it happens again, they can put it right and go after the next three points.</p><a class="cta-button large" href="/smm/modern-soccer-coaching-checkout/">Enrol and plan like the Pros</a><p class="small needs-price"><span class="priceFull"></span>, with a 30-day money-back guarantee</p></div></section>
+
+<section class="accred-sec partners"><div class="wrap-wide"><h2>ISSPF courses are accredited or endorsed by football federations and universities</h2>
+<p class="taught-by">ISSPF is the International Soccer Science &amp; Performance Federation.</p><p class="logo-line">Our academic and club partners</p><ul class="partner-grid reveal">
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/east-tennessee-state-university.webp" alt="East Tennessee State University" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/kks-lech-poznan.webp" alt="KKS Lech Poznan" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/la-galaxy.webp" alt="LA Galaxy" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/gnk-dinamo-zagreb.webp" alt="GNK Dinamo Zagreb" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/bournemouth-university.webp" alt="Bournemouth University" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/latvian-football-federation.webp" alt="Latvian Football Federation" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/cosafa-council-of-southern-africa-footba.webp" alt="COSAFA - Council of Southern Africa Football Associations" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/football-association-of-slovenia.webp" alt="Football Association of Slovenia" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/lithuanian-football-federation.webp" alt="Lithuanian Football Federation" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/football-association-of-finland.png" alt="Football Association of Finland" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/wrexham-university.webp" alt="Wrexham University" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/football-association-of-iceland.png" alt="Football Association of Iceland" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/cr-vasco-da-gama.webp" alt="CR Vasco da Gama" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/amazulu-fc.webp" alt="AmaZulu FC" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/lasell-university.webp" alt="Lasell University" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/al-jazira-club.png" alt="Al Jazira Club" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/ofi-crete.png" alt="OFI Crete" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/sporting-fc-costa-rica.png" alt="Sporting FC, Costa Rica" loading="eager" /></li>
+      <li><img src="/pro-youth-goalkeeper-coaching/logos/estonian-football-association.png" alt="Estonian Football Association" loading="eager" /></li>
+    </ul><div style="height:34px"></div><blockquote class="rv reveal"><p>"The courses have clearly had a positive effect on my work and therefore my club and team."</p><cite>First-team assistant coach, in a Trustpilot review of two other ISSPF courses</cite></blockquote></div></section>
+
+<footer><div class="wrap"><div class="brand">Anyone can show you the drill. We make sure you can explain it.</div><div class="accred">International Soccer Science &amp; Performance Federation</div>
+<div class="links">
+      <a href="https://www.isspf.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <a href="https://www.isspf.com/terms-and-condition/" target="_blank" rel="noopener noreferrer">Terms</a>
+      <a href="https://www.isspf.com/contact/" target="_blank" rel="noopener noreferrer">Contact</a>
+    </div><div>© ISSPF</div></div></footer>
+
+<script src="//js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js"></script>
+<script>
+(function(){var P={GB:'£99',IM:'£99',JE:'£99',GG:'£99',AU:'AU$189',ZA:'R2,149',MY:'RM539',CA:'CA$189'};
+'AT BE CY DE DK EE FI FR GR IS IE IT LV LT LU PT SK SI NL NO ES'.split(' ').forEach(function(c){P[c]='€119'});
+function set(v,abroad){document.querySelectorAll('.priceFull').forEach(function(e){e.textContent=v});var u=v==='$129'&&abroad;document.getElementById('payUsd').hidden=!u;document.getElementById('payLocal').hidden=u}
+// country unknown: say US dollars, since that's what the price is in
+set('$129',true);try{geoip2.country(function(l){var c=l.country.iso_code;set(P[c]||'$129',c!=='US')},function(){})}catch(e){}})();
+</script>
+
+<script>
+  document.querySelectorAll('a[href*="/smm/modern-soccer-coaching-checkout/"]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (window.metaCapi) metaCapi('InitiateCheckout', { content_name: 'Certificate in Modern Soccer Coaching', content_category: 'Course', content_ids: ['modern-soccer-coaching'], content_type: 'product' });
+    });
+  });
+</script>
+
+<div class="exit-modal-overlay" id="exitModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle"><div class="exit-modal">
+<button class="exit-modal-close" id="exitModalClose" type="button" aria-label="Close">&times;</button><h2 id="exitModalTitle">Read our free report and improve your team at every training session</h2><p><em>Why Good Drills Don't Always Make a Good Soccer Session</em> shows you a full session planned on one page. There's a blank page too, so you can plan your next one the same way.</p>
+<a class="cta-button large" href="/good-soccer-session/" id="exitModalGo">Get the free report</a><button class="exit-modal-nothanks" id="exitModalNo" type="button">No thanks, back to the course</button></div></div>
+<div class="sticky-cta" id="stickyCta" aria-hidden="true"><div class="sticky-cta-inner"><span class="sticky-cta-text">Build your next session to fix last week's problem · <span class="priceFull"></span></span><a class="cta-button" href="/smm/modern-soccer-coaching-checkout/" tabindex="-1">Enrol on the course</a></div></div>
+
+<script>
+  // Exit popup: fires once per day when the cursor leaves the top of the viewport,
+  // armed only after the reader has scrolled past Course modules. (Youth template behaviour)
+  // Preview addition: the banner button opens it straight away.
+  (function () {
+    // Off until the free report sign-up page (/good-soccer-session/) is live: set to true then.
+    var REPORT_PAGE_LIVE = false;
+    if (!REPORT_PAGE_LIVE) return;
+    var modal = document.getElementById('exitModal');
+    if (!modal) return;
+    var closeBtn = document.getElementById('exitModalClose');
+    var noBtn = document.getElementById('exitModalNo');
+    var goBtn = document.getElementById('exitModalGo');
+    var modulesEl = document.getElementById('modules');
+    function pastModules() { return !!modulesEl && modulesEl.getBoundingClientRect().bottom < 0; }
+    var KEY = 'isspfExitShownDate';
+    var armedAt = Date.now();
+    var ARM_DELAY_MS = 5000;
+    var fired = false;
+    var todayStamp = new Date().toISOString().slice(0, 10);
+
+    function open() {
+      modal.classList.add('visible');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+    function show() {
+      if (fired) return;
+      try { if (localStorage.getItem(KEY) === todayStamp) return; } catch (e) {}
+      if (Date.now() - armedAt < ARM_DELAY_MS) return;
+      if (!pastModules()) return;
+      fired = true;
+      try { localStorage.setItem(KEY, todayStamp); } catch (e) {}
+      open();
+    }
+    function hide() {
+      modal.classList.remove('visible');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('mouseleave', function (e) { if (e.clientY <= 0) show(); });
+    if (closeBtn) closeBtn.addEventListener('click', hide);
+    if (noBtn) noBtn.addEventListener('click', hide);
+    if (goBtn) goBtn.addEventListener('click', hide);
+    modal.addEventListener('click', function (e) { if (e.target === modal) hide(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('visible')) hide();
+    });
+  }());
+</script>
+
+<script>
+  // Reveal-on-scroll (Youth template). CSS only hides .reveal elements when JS is on and the
+  // visitor has not asked for reduced motion; if IntersectionObserver is missing, everything shows.
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }());
+</script>
+
+<script>
+/* Header button and bottom bar stay hidden until the reader has passed the price */
+(function(){var c=document.querySelector('.header-cta'),s=document.getElementById('stickyCta'),x=document.getElementById('enrol'),l=s.querySelector('a');
+function f(){var on=x.getBoundingClientRect().bottom<80;c.style.visibility=on?'visible':'hidden';s.classList.toggle('visible',on);document.body.classList.toggle('sticky-active',on);s.setAttribute('aria-hidden',on?'false':'true');l.tabIndex=on?0:-1}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+</script>
+<script>
+  // Course video: swap the poster for the player on click, so the page stays fast until then.
+  (function () {
+    var frame = document.querySelector('.video-frame');
+    var play = frame && frame.querySelector('.video-play');
+    if (!play) return;
+    play.addEventListener('click', function () {
+      var player = document.createElement('iframe');
+      player.referrerPolicy = 'strict-origin-when-cross-origin'; // the video only plays on go.isspf.com
+      player.src = frame.getAttribute('data-video-src');
+      player.title = frame.getAttribute('data-video-title');
+      player.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+      frame.replaceChild(player, play);
+      player.focus();
+    });
+  })();
+</script>
+</body>
+</html>

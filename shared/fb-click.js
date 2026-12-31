@@ -62,7 +62,7 @@
 
   /**
    * Funnel ids match config/isspf.json defaultFunnels in the dashboard repo — 'free',
-   * 'youth', 'masters' — so a captured row groups with everything else about that funnel.
+   * 'youth', 'masters', 'coaching-report', 'coaching' — so a captured row groups with everything else about that funnel.
    * Anything else returns '' rather than a guess: a blank funnel is obvious, a wrong one
    * is not.
    */
@@ -73,6 +73,9 @@
         || p.indexOf('/smm/pro-youth-checkout') === 0) return 'youth';
     if (p.indexOf('/pro-masters-goalkeeper-coaching') === 0
         || p.indexOf('/smm/pro-masters-checkout') === 0) return 'masters';
+    if (p.indexOf('/good-soccer-session') === 0) return 'coaching-report';
+    if (p.indexOf('/modern-soccer-coaching') === 0
+        || p.indexOf('/smm/modern-soccer-coaching-checkout') === 0) return 'coaching';
     return '';
   }
 

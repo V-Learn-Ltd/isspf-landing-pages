@@ -90,7 +90,7 @@ export default {
 
     // ── /api/stripe-config — returns publishable key for embedded Stripe Elements ──
     if (url.pathname === '/api/stripe-config' && request.method === 'GET') {
-      return jsonResponse({ ok: true, publishable_key: env.STRIPE_PUBLISHABLE_KEY || null });
+      return jsonResponse({ ok: true, publishable_key: env.STRIPE_PUBLISHABLE_KEY || null, saves_card: env.UPSELL_ENABLED === 'on' });
     }
 
     // ── /api/paypal-config — returns PayPal client ID + mode for SDK loader ──
@@ -115,6 +115,13 @@ export default {
     }
 
     // ── /api/create-payment-intent — embedded Stripe Elements flow ──
+    if (url.pathname === '/api/upsell-offer' && request.method === 'POST') {
+      return handleUpsellOffer(request, env);
+    }
+    if (url.pathname === '/api/upsell-intent' && request.method === 'POST') {
+      return handleUpsellIntent(request, env);
+    }
+
     if (url.pathname === '/api/create-payment-intent' && request.method === 'POST') {
       return await handleCreatePaymentIntent(request, env);
     }
@@ -372,6 +379,11 @@ function appendSignalSendCheckout(form, body) {
 // AFFILIATE CONVERSION HANDLER
 // ─────────────────────────────────────────────────────────────
 
+/** Reports other than the goalkeeper one, so their leads are never counted as goalkeeper leads. */
+const LEAD_REPORTS = {
+  'good-soccer-session': { context: 'coaching-session-lead', description: 'Good Soccer Session opt-in' }
+};
+
 /**
  * Convert the current visitor's tracked visit into a referral.
  * Called from /gk-report/check-inbox/ after a successful opt-in.
@@ -394,8 +406,11 @@ async function handleAffiliateConvert(request, env, cookies) {
   const publicKey = env.AFFWP_PUBLIC_KEY || '';
   const token = env.AFFWP_TOKEN || '';
   const referralType = env.AFFWP_LEAD_TYPE || 'opt-in';
-  const referralContext = env.AFFWP_LEAD_CONTEXT || 'gk-report-lead';
-  const referralDescription = env.AFFWP_LEAD_DESCRIPTION || 'Goalkeeper Science Report opt-in';
+  // Which report was asked for. Anything unknown counts as the goalkeeper report, as it always has.
+  const asked = await request.json().catch(() => null);
+  const lead = LEAD_REPORTS[asked && asked.report] || {};
+  const referralContext = lead.context || env.AFFWP_LEAD_CONTEXT || 'gk-report-lead';
+  const referralDescription = lead.description || env.AFFWP_LEAD_DESCRIPTION || 'Goalkeeper Science Report opt-in';
 
   if (!parentUrl || !publicKey || !token) {
     return jsonResponse({ ok: false, error: 'missing-config' }, 500);
@@ -754,8 +769,184 @@ const COURSE_CONFIG = {
       // UK £49.99 / US $69.99 / EUR €59.99 / AU $94.99 / CA $94.99 / MY RM259 / ZA R999
       prices: { gbp: 4999, usd: 6999, eur: 5999, aud: 9499, cad: 9499, myr: 25900, zar: 99900 }
     }
+  },
+  // Added 2026-12-30. No workbook and no discount codes on this course.
+  // The LMS must know the key 'modern-soccer-coaching' (EXTERNAL_PRODUCTS) before this goes live.
+  'modern-soccer-coaching': {
+    name: 'Certificate in Modern Soccer Coaching',
+    description: 'Certificate in Modern Soccer Coaching: six online modules.',
+    sales_switch: 'COACHING_SALES', // no payment is taken until this is 'on' in wrangler.jsonc
+    statement_descriptor: 'ISSPF-FMCSMM', // SMM marks an ad sale
+    prices: { gbp: 9900, usd: 12900, eur: 11900, aud: 18900, cad: 18900, myr: 53900, zar: 214900 },
+    workbook: {
+      name: 'The Ultimate Soccer Coaching Manual',
+      description: 'Printed workbook for the Certificate in Modern Soccer Coaching, posted to your door.',
+      statement_descriptor: 'ISSPF-FMCW',
+      prices: { gbp: 3999, usd: 4999, eur: 4499, aud: 7499, cad: 7499, myr: 19900, zar: 79900 }
+    }
+  },
+  // Offered only on /smm/add-game-model/, straight after another course is paid for.
+  // upsell_only: refused by every endpoint unless a paid order is shown first.
+  // The LMS must know the key 'game-model-upsell' (EXTERNAL_PRODUCTS) before UPSELL_ENABLED is set.
+  'game-model-upsell': {
+    name: 'Foundation Certificate in Soccer Coaching, Periodisation and Game Model Development',
+    description: 'Foundation Certificate in Soccer Coaching, Periodisation and Game Model Development.',
+    statement_descriptor: 'ISSPF-FCPSMM',
+    upsell_only: true,
+    prices: { gbp: 9900, usd: 12900, eur: 11900, aud: 18900, cad: 18900, myr: 53900, zar: 214900 },
+    workbook: {
+      name: 'Game Model course workbook',
+      description: 'Printed workbook for the Foundation Certificate, posted to your door.',
+      statement_descriptor: 'ISSPF-FCPW',
+      prices: { gbp: 3999, usd: 4999, eur: 4499, aud: 7499, cad: 7499, myr: 19900, zar: 79900 }
+    }
   }
 };
+
+/** Which course is offered after which. Switched on by UPSELL_ENABLED = 'on'. */
+const UPSELL_AFTER = {
+  'pro-youth-gk': 'game-model-upsell',
+  'senior-pro-masters-gk': 'game-model-upsell',
+  'modern-soccer-coaching': 'game-model-upsell'
+};
+const UPSELL_WINDOW_SECONDS = 2 * 60 * 60;
+
+function upsellFor(env, courseId) {
+  return env.UPSELL_ENABLED === 'on' ? (UPSELL_AFTER[courseId] || null) : null;
+}
+
+async function stripeCall(env, method, path, params, idempotencyKey) {
+  const headers = { 'Authorization': 'Bearer ' + env.STRIPE_SECRET_KEY };
+  if (params) headers['Content-Type'] = 'application/x-www-form-urlencoded';
+  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
+  const resp = await fetch('https://api.stripe.com/v1/' + path, {
+    method, headers, body: params ? new URLSearchParams(params).toString() : undefined
+  });
+  return { ok: resp.ok, data: await resp.json() };
+}
+
+/**
+ * The order the buyer has just paid for, checked with Stripe or PayPal.
+ * The browser must hold the first payment's client secret (card) or the PayPal
+ * order id, so nobody can charge a card by guessing a payment id.
+ * Returns null unless it is paid, recent, and has an offer after it.
+ */
+async function paidOrder(env, body) {
+  const now = Math.floor(Date.now() / 1000);
+  if (body.payment_intent) {
+    const id = String(body.payment_intent);
+    if (!/^pi_[A-Za-z0-9]+$/.test(id)) return null;
+    const { ok, data } = await stripeCall(env, 'GET', 'payment_intents/' + id + '?expand[]=payment_method');
+    if (!ok || data.status !== 'succeeded') return null;
+    if (!constantTimeEquals(String(data.client_secret || ''), String(body.client_secret || ''))) return null;
+    if (now - data.created > UPSELL_WINDOW_SECONDS) return null;
+    const md = data.metadata || {};
+    const offer = upsellFor(env, md.course_id);
+    if (!offer) return null;
+    return { method: 'card', id, offer, currency: data.currency, email: md.email, md,
+             customer: data.customer, payment_method: data.payment_method, shipping: data.shipping };
+  }
+  if (body.paypal_order) {
+    const id = String(body.paypal_order);
+    if (!/^[A-Z0-9]{10,32}$/.test(id)) return null;
+    const token = await paypalAccessToken(env);
+    const resp = await fetch(paypalBase(env) + '/v2/checkout/orders/' + id, { headers: { 'Authorization': 'Bearer ' + token } });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const unit = data.purchase_units?.[0];
+    const capture = unit?.payments?.captures?.[0];
+    if (data.status !== 'COMPLETED' || capture?.status !== 'COMPLETED') return null;
+    if (now - Date.parse(capture.create_time) / 1000 > UPSELL_WINDOW_SECONDS) return null;
+    const custom = (capture.custom_id || unit.custom_id || '').split('|');
+    const offer = upsellFor(env, custom[0]);
+    if (!offer) return null;
+    return { method: 'paypal', id, offer, currency: String(capture.amount?.currency_code || '').toLowerCase(),
+             email: custom[3] || data.payer?.email_address || '', md: { course_id: custom[0], bump: custom[1] } };
+  }
+  return null;
+}
+
+/** What to show on the offer page: prices in the currency they paid in, and the card to be charged. */
+async function handleUpsellOffer(request, env) {
+  let body;
+  try { body = await request.json(); } catch (e) { return jsonResponse({ ok: false, error: 'invalid-json' }, 400); }
+  const order = await paidOrder(env, body);
+  if (!order) return jsonResponse({ ok: false, error: 'no-offer' }, 404);
+  const course = COURSE_CONFIG[order.offer];
+  const card = order.payment_method?.card;
+  return jsonResponse({
+    ok: true, method: order.method, bought: order.md.course_id, bought_book: order.md.bump === '1',
+    has_address: !!(order.shipping?.address?.line1 || order.payment_method?.billing_details?.address?.line1), course_id: order.offer, currency: order.currency,
+    price: course.prices[order.currency], workbook: course.workbook.prices[order.currency],
+    one_click: !!(order.customer && card), card: card ? { brand: card.brand, last4: card.last4 } : null
+  });
+}
+
+/**
+ * Card buyers: prepare one payment for the add-on on the card they just used.
+ * One payment per first order (idempotency key), so two clicks can't charge twice.
+ * The page then confirms it, which lets the bank ask for its own check if it wants one.
+ */
+async function handleUpsellIntent(request, env) {
+  let body;
+  try { body = await request.json(); } catch (e) { return jsonResponse({ ok: false, error: 'invalid-json' }, 400); }
+  const order = await paidOrder(env, body);
+  if (!order || order.method !== 'card') return jsonResponse({ ok: false, error: 'no-offer' }, 404);
+  if (!order.customer || !order.payment_method?.id) return jsonResponse({ ok: false, error: 'card-not-saved' }, 409);
+
+  const course = COURSE_CONFIG[order.offer];
+  const price = course.prices[order.currency];
+  const book = course.workbook.prices[order.currency];
+  if (!price || !book) return jsonResponse({ ok: false, error: 'unsupported-currency' }, 400);
+  // A printed book needs somewhere to go: the address given at the checkout, or one typed on the offer page.
+  // It goes on this payment too, because that's the one the team's workbook email is made from.
+  const bump = body.bump === true;
+  const typed = {};
+  const given = order.shipping?.address;
+  if (bump && (given?.line1 || !order.payment_method.billing_details?.address?.line1)) {
+    const a = given?.line1 ? given : body.address || {}, clean = v => String(v || '').trim().substring(0, 200);
+    if (!clean(a.line1) || !clean(a.city) || !/^[A-Z]{2}$/.test(clean(a.country))) return jsonResponse({ ok: false, error: 'missing-address' }, 400);
+    typed['shipping[name]'] = (given?.line1 && order.shipping.name) || [order.md.first_name, order.md.last_name].filter(Boolean).join(' ').trim() || order.email;
+    for (const k of ['line1', 'city', 'postal_code', 'country']) if (clean(a[k])) typed['shipping[address][' + k + ']'] = clean(a[k]);
+  }
+  const customer = typeof order.customer === 'string' ? order.customer : order.customer.id;
+
+  const made = await stripeCall(env, 'POST', 'payment_intents', {
+    amount: String(price), currency: order.currency, customer,
+    'payment_method_types[]': 'card', description: course.name,
+    'metadata[upsell_of]': order.id
+  }, 'upsell-' + order.id);
+  if (!made.ok) {
+    console.error('[Upsell] create failed', JSON.stringify(made.data).substring(0, 400));
+    return jsonResponse({ ok: false, error: 'stripe-error' }, 502);
+  }
+
+  const current = await stripeCall(env, 'GET', 'payment_intents/' + made.data.id);
+  if (current.data.status === 'succeeded') return jsonResponse({ ok: true, already_paid: true });
+  const md = order.md;
+  const set = await stripeCall(env, 'POST', 'payment_intents/' + made.data.id, {
+    amount: String(price + (bump ? book : 0)),
+    payment_method: order.payment_method.id,
+    receipt_email: order.email,
+    description: course.name + (bump ? ' + Workbook' : ''),
+    statement_descriptor_suffix: 'FCPSMM',
+    'metadata[course_id]': order.offer,
+    'metadata[Statement Descriptor]': course.statement_descriptor,
+    'metadata[bump]': bump ? '1' : '0',
+    'metadata[currency]': order.currency,
+    'metadata[email]': order.email,
+    'metadata[first_name]': md.first_name || '',
+    'metadata[last_name]': md.last_name || '',
+    'metadata[unit_amount]': String(price),
+    'metadata[bump_amount]': String(bump ? book : 0),
+    ...typed
+  });
+  if (!set.ok) {
+    console.error('[Upsell] update failed', JSON.stringify(set.data).substring(0, 400));
+    return jsonResponse({ ok: false, error: 'stripe-error' }, 502);
+  }
+  return jsonResponse({ ok: true, client_secret: set.data.client_secret, payment_method: order.payment_method.id });
+}
 
 /**
  * Discount codes live in the ISSPF LMS console (Console > Discount codes), not
@@ -813,7 +1004,8 @@ async function handleCreateCheckoutSession(request, env) {
   const couponCode = body.coupon ? String(body.coupon).trim().toUpperCase() : null;
 
   const course = COURSE_CONFIG[courseId];
-  if (!course) return jsonResponse({ ok: false, error: 'unknown-course' }, 400);
+  if (!course || course.upsell_only) return jsonResponse({ ok: false, error: 'unknown-course' }, 400);
+  if (course.sales_switch && env[course.sales_switch] !== 'on') return jsonResponse({ ok: false, error: 'not-on-sale-yet' }, 403);
 
   const priceRow = course.prices[currency];
   if (!priceRow) return jsonResponse({ ok: false, error: 'unsupported-currency' }, 400);
@@ -928,7 +1120,8 @@ async function handleCreateCheckoutSession(request, env) {
 function courseIdToSlug(courseId) {
   const map = {
     'pro-youth-gk': 'pro-youth-checkout',
-    'senior-pro-masters-gk': 'pro-masters-checkout'
+    'senior-pro-masters-gk': 'pro-masters-checkout',
+    'modern-soccer-coaching': 'modern-soccer-coaching-checkout'
   };
   return map[courseId] || 'pro-youth-checkout';
 }
@@ -954,7 +1147,8 @@ async function handleCreatePaymentIntent(request, env) {
   if (!email) return jsonResponse({ ok: false, error: 'missing-email' }, 400);
 
   const course = COURSE_CONFIG[courseId];
-  if (!course) return jsonResponse({ ok: false, error: 'unknown-course' }, 400);
+  if (!course || course.upsell_only) return jsonResponse({ ok: false, error: 'unknown-course' }, 400);
+  if (course.sales_switch && env[course.sales_switch] !== 'on') return jsonResponse({ ok: false, error: 'not-on-sale-yet' }, 403);
   const basePrice = course.prices[currency];
   if (!basePrice) return jsonResponse({ ok: false, error: 'unsupported-currency' }, 400);
 
@@ -992,6 +1186,22 @@ async function handleCreatePaymentIntent(request, env) {
     form.append('statement_descriptor', course.statement_descriptor);
   }
 
+  // Where another course is offered next, keep the card so it can be added in one click.
+  // If Stripe can't make the customer the sale still goes ahead, just without the offer.
+  let offerNext = false;
+  if (upsellFor(env, courseId)) {
+    try {
+      const made = await stripeCall(env, 'POST', 'customers', {
+        email, name: (firstName + ' ' + lastName).trim(), 'metadata[source]': 'go.isspf.com'
+      });
+      if (made.ok && made.data.id) {
+        form.append('customer', made.data.id);
+        form.append('setup_future_usage', 'on_session');
+        offerNext = true;
+      }
+    } catch (e) { console.error('[Upsell] customer not made', e.message); }
+  }
+
   // Metadata — read by the webhook to enrol the buyer in WLM
   form.append('metadata[course_id]', courseId);
   if (course.statement_descriptor) form.append('metadata[Statement Descriptor]', course.statement_descriptor);
@@ -1027,6 +1237,7 @@ async function handleCreatePaymentIntent(request, env) {
       ok: true,
       client_secret: data.client_secret,
       payment_intent_id: data.id,
+      offer_next: offerNext,
       amount: total,
       currency: currency
     });
@@ -1089,14 +1300,20 @@ async function handlePaypalCreateOrder(request, env) {
   const currency = String(body.currency || '').trim().toLowerCase();
   const bump = !!body.bump;
   const couponCode = body.coupon ? String(body.coupon).trim().toUpperCase() : null;
-  const email = String(body.email || '').trim();
+  let email = String(body.email || '').trim();
   const firstName = String(body.first_name || '').trim();
   const lastName = String(body.last_name || '').trim();
 
-  if (!email) return jsonResponse({ ok: false, error: 'missing-email' }, 400);
+  if (!email && !body.upsell_of) return jsonResponse({ ok: false, error: 'missing-email' }, 400);
 
   const course = COURSE_CONFIG[courseId];
   if (!course) return jsonResponse({ ok: false, error: 'unknown-course' }, 400);
+  if (course.sales_switch && env[course.sales_switch] !== 'on') return jsonResponse({ ok: false, error: 'not-on-sale-yet' }, 403);
+  if (course.upsell_only) {
+    const first = await paidOrder(env, { paypal_order: body.upsell_of }).catch(() => null);
+    if (!first || first.offer !== courseId || first.currency !== currency) return jsonResponse({ ok: false, error: 'no-offer' }, 403);
+    email = first.email;
+  }
   const basePrice = course.prices[currency];
   if (!basePrice) return jsonResponse({ ok: false, error: 'unsupported-currency' }, 400);
 
@@ -1262,6 +1479,7 @@ async function handlePaypalCaptureOrder(request, env) {
     return jsonResponse({
       ok: true,
       enrolled: enrolJson.ok !== false,
+      offer_next: !!upsellFor(env, courseId),
       order_id: orderId,
       capture_id: unit?.payments?.captures?.[0]?.id || null,
       course_id: courseId,
@@ -1467,18 +1685,14 @@ async function cardAddress(env, paymentMethod, name) {
   const id = typeof paymentMethod === 'string' ? paymentMethod : paymentMethod?.id;
   if (!id) return '';
   try {
-    const resp = await fetch('https://api.stripe.com/v1/payment_methods/' + id, {
-      headers: { 'Authorization': 'Bearer ' + env.STRIPE_SECRET_KEY },
-      signal: AbortSignal.timeout(8000)
-    });
-    const data = await resp.json();
-    const b = resp.ok && data.billing_details, a = b && b.address;
+    const { ok, data } = await stripeCall(env, 'GET', 'payment_methods/' + id);
+    const b = ok && data.billing_details, a = b && b.address;
     if (!a || !a.line1) { console.error('[Workbook] no billing address on', id); return ''; }
     return [b.name || name, a.line1, a.line2, a.city, a.state, a.postal_code, a.country].filter(Boolean).join(', ');
   } catch (e) { console.error('[Workbook] address lookup failed', id, e.message); return ''; }
 }
 
-/** The posting address typed at the checkout, saved on the Stripe payment itself. */
+/** The posting address typed at the checkout or on the offer page, saved on the Stripe payment itself. */
 function stripeShippingText(s) {
   const a = s && s.address;
   if (!a || !a.line1) return '';
